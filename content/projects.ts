@@ -5,6 +5,12 @@ import chateau from "@/assets/images/covers/chateau.jpg";
 import medanCentralMarket from "@/assets/images/covers/medan-central-market.jpg";
 import smf from "@/assets/images/covers/smf.jpg";
 import bayernMunchen from "@/assets/images/covers/bayern-munchen.jpg";
+import enineHover from "@/assets/images/hover/enine.jpg";
+import viennaHover from "@/assets/images/hover/vienna.jpg";
+import chateauHover from "@/assets/images/hover/chateau.jpg";
+import medanCentralMarketHover from "@/assets/images/hover/medan-central-market.jpg";
+import smfHover from "@/assets/images/hover/smf.jpg";
+import bayernMunchenHover from "@/assets/images/hover/bayern-munchen.jpg";
 
 export type Project = {
   slug: string;
@@ -17,6 +23,11 @@ export type Project = {
   cover?: StaticImageData;
   /** Fallback tile colour when there is no cover yet. */
   tint: string;
+  /**
+   * Photo shown in the home page circle on hover (Figma component set
+   * "Image Placeholder", 279:3600). `opacity` matches the photo layer there.
+   */
+  hover?: { src: StaticImageData; opacity: number };
 };
 
 export const projects: Project[] = [
@@ -27,6 +38,7 @@ export const projects: Project[] = [
     tags: ["Visual Identity", "Social Media", "Photography", "Website"],
     cover: enine,
     tint: "#e4252b",
+    hover: { src: enineHover, opacity: 1 },
   },
   {
     slug: "vienna",
@@ -35,6 +47,7 @@ export const projects: Project[] = [
     tags: ["Brand Identity", "Collaterals", "Social Media"],
     cover: vienna,
     tint: "#0f3b2c",
+    hover: { src: viennaHover, opacity: 0.2 },
   },
   {
     slug: "chateau",
@@ -43,6 +56,7 @@ export const projects: Project[] = [
     tags: ["Brand Identity"],
     cover: chateau,
     tint: "#1d4253",
+    hover: { src: chateauHover, opacity: 0.2 },
   },
   {
     slug: "medan-central-market",
@@ -51,6 +65,7 @@ export const projects: Project[] = [
     tags: ["Brand Identity", "Pattern System"],
     cover: medanCentralMarket,
     tint: "#efe7b5",
+    hover: { src: medanCentralMarketHover, opacity: 0.2 },
   },
   {
     slug: "smf",
@@ -59,6 +74,7 @@ export const projects: Project[] = [
     tags: ["Brand Design", "Social Media"],
     cover: smf,
     tint: "#ffffff",
+    hover: { src: smfHover, opacity: 1 },
   },
   {
     slug: "bayern-munchen",
@@ -68,5 +84,6 @@ export const projects: Project[] = [
     // Last frame of the logo animation GIF; the animation is in public/videos/bayern-logo-animation.mp4
     cover: bayernMunchen,
     tint: "#dc052d",
+    hover: { src: bayernMunchenHover, opacity: 0.2 },
   },
 ];

@@ -53,7 +53,7 @@ Rebuild the Figma portfolio as a real website, revise it along the way, and host
 - Floating buttons: **Home** / **Back to Top** (`1941:7046`)
 - Back Icon (`291:1617`)
 - `Frame/01–06/Active` slide layouts (`1884:2668`, `1905:2980`, `1905:3043`, `1905:3126`, `1936:3122`, `1936:3123`): components used inside the SMF case study
-- Circle hover states: component set `279:3600` (one photo per project under a peach wash, plus a "View Project" state)
+- Circle hover states: component set `279:3600` (cream `#FFF3C8` base, project photo at 20% opacity (100% for Enine and SMF), `#F05623` layer in Color blend at 80%, plus a "View Project" state)
 
 ### Projects page (`238:2187`)
 The source for every case study: the main components (Bayern Munchen `80:18`, Vienna `146:356`, Chateau `165:16104`, MCM `212:2457`, Enine sections, SMF "DS Modest – Overview" `1815:2852`) plus loose source frames (Bayern Background, Logo Animation `244:4731`, Logo Rationale, Feed, Merch; Enine Social Media, Banner, Photography, Website Design; SMF Stories, Batik Animation). Export images from here in Phase 3.
@@ -62,7 +62,7 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
 | Trigger | What happens | Figma timing |
 |---|---|---|
 | Page load | Hero circles move from Step=1 to Step=2 | Smart Animate, ease-out, 0.8s |
-| Hover a circle | Switches to its hover state (project photo under a peach wash) | Smart Animate, ease-out, 0.3s |
+| Hover a circle | Switches to its hover state (project photo under an orange wash) | Smart Animate, ease-out, 0.3s |
 | Click a circle | Opens the project page, sliding in from the top | Slide In (top), ease-out, 0.3s |
 | Click "View my Resume" | Opens the CV, sliding in from the top | Slide In (top), gentle, 1.0s (now links to LinkedIn) |
 
@@ -99,7 +99,7 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
 - [x] Create the Next.js project in `d:\Ranto\Portfolio` (Next.js 16, Tailwind CSS v4)
 - [x] Initialize Git and make the first commit
 - [x] GitHub and Vercel accounts (done by Ranto)
-- [ ] Create the GitHub repository and push
+- [x] Create the GitHub repository and push ([radicatz/ranto-portfolio](https://github.com/radicatz/ranto-portfolio))
 - [ ] Import the GitHub repo in Vercel
 - [ ] Confirm the `*.vercel.app` project name
 
@@ -114,8 +114,8 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
 - [x] Bayern Munchen cover (last frame of the logo animation)
 - [ ] Confirm the sector and scope tags on each project (current ones are drafts in `content/projects.ts`)
 - [x] Software development section: IPP OrderFlow, Aga Portfolio Website, SGSI LIMS (`content/dev-projects.ts`)
-- [ ] Decide the site title: "Graphic Designer" only, or something like "Graphic Designer & Developer" now that code projects are included
-- [ ] Real LinkedIn profile URL (placeholder in `lib/site.ts`)
+- [x] Site title: **Graphic Designer & Developer** (`lib/site.ts`)
+- [x] LinkedIn and GitHub links (`lib/site.ts`)
 
 **Done when:** all page text is final and approved.
 
@@ -132,7 +132,8 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
 
 ### Phase 3 — Images and video
 - [ ] Export photos and mockups from Figma at 2×, organized by project (from the Projects page)
-- [ ] Export the six circle hover photos (`279:3600`) and the Streamline Home / Back to Top icons
+- [x] Export the six circle hover photos (`279:3600`) to `assets/images/hover/`
+- [ ] Export the Streamline Home / Back to Top icons (simple stand-ins in `components/FloatingNav.tsx` for now)
 - [ ] Compress Motion and Videography clips to MP4 (target under ~10 MB each). Put longer videos on YouTube or Vimeo (free) and embed them.
 - [ ] Write alt text for every image
 
@@ -212,12 +213,13 @@ Each case study is a list of section blocks in `content/projects/`, so adding a 
 ## 6. Needed from Ranto
 
 - [x] Sign in once to GitHub and Vercel (Phase 0)
-- [ ] GitHub repository URL for this site, or permission to create one (Phase 0)
-- [ ] LinkedIn profile URL (Phase 1)
+- [x] GitHub repository URL for this site (Phase 0)
+- [x] LinkedIn profile URL (Phase 1)
+- [ ] Import the repo in Vercel and pick the `*.vercel.app` name (Phase 0)
 - [ ] New Home intro text, or approval of the draft in `lib/site.ts` (Phase 1)
 - [ ] Which projects to keep, and their order (Phase 1)
 - [ ] Qurious Media images and text, if it gets a case study (Phase 1)
-- [ ] Pick a design direction (Phase 2)
+- [x] Pick a design direction (Phase 2)
 - [ ] Source video files, if the Figma versions are previews only (Phase 3)
 - [ ] Final review before launch (Phase 6)
 

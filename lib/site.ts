@@ -1,17 +1,20 @@
 export const site = {
   name: "Ranto Paskawan Lubis",
   shortName: "Ranto",
-  role: "Graphic Designer",
+  role: "Graphic Designer & Developer",
   headline: "Standing out your brand?",
   intro:
-    "Hi! I'm Ranto, a graphic designer. Through strong conceptual design, I help businesses stand out from the competition with branding, visual identity, packaging, social media and UI design.",
-  // TODO: replace with the real LinkedIn profile URL
-  linkedin: "https://www.linkedin.com/",
+    "Hi! I'm Ranto, a graphic designer and developer. Through strong conceptual design, I help businesses stand out from the competition with branding, visual identity, packaging, social media and UI design, and I build the websites and apps to match.",
+  description:
+    "Graphic designer and developer helping businesses stand out through branding, visual identity, packaging, social media, UI design, and the websites and apps that carry them.",
+  linkedin: "https://www.linkedin.com/in/ranto-lubis/",
+  github: "https://github.com/radicatz",
   services: [
     "Branding",
     "Visual Identity",
     "Packaging",
     "Social Media",
     "UI Design",
+    "Web Development",
   ],
 } as const;

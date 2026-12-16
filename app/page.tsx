@@ -55,6 +55,7 @@ export default function Home() {
           className="mx-auto grid max-w-[1440px] items-end gap-10 px-6 pt-8 md:px-16 lg:grid-cols-[1.05fr_1fr] lg:pt-4"
         >
           <div className="pb-4 lg:pb-24">
+            <p className="mb-6 text-xs uppercase tracking-[0.25em] text-white/60 md:text-sm">{site.role}</p>
             <h1 className="font-instrument text-[clamp(64px,11vw,160px)] italic leading-[0.9] tracking-[-0.01em] text-orange">
               Standing out your brand?
             </h1>
@@ -95,12 +96,20 @@ export default function Home() {
                     className="relative block size-full overflow-hidden rounded-full bg-peach motion-safe:animate-float"
                     style={{ animationDelay: floatDelay[i] }}
                   >
-                    {/* 3. hover (Figma hover variant, ease-out 0.3s): project photo under a peach wash */}
-                    <span className="absolute inset-0 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100">
-                      <ProjectCover project={p} sizes="170px" showName={false} className="grayscale contrast-125" />
-                      {/* high-key orange duotone: darks become peach-orange, lights stay light */}
-                      <span className="absolute inset-0 bg-[#ffc48f] mix-blend-screen" />
-                    </span>
+                    {/* 3. hover (Figma hover variant, ease-out 0.3s): cream base, faded photo, orange in Color blend at 80% */}
+                    {p.hover && (
+                      <span className="absolute inset-0 isolate bg-[#fff3c8] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100">
+                        <Image
+                          src={p.hover.src}
+                          alt=""
+                          fill
+                          sizes="170px"
+                          className="object-cover"
+                          style={{ opacity: p.hover.opacity }}
+                        />
+                        <span className="absolute inset-0 bg-[#f05623] opacity-80 mix-blend-color" />
+                      </span>
+                    )}
                     <span className="absolute inset-0 flex items-center justify-center p-4 text-center font-instrument text-[22px] italic leading-none text-orange xl:text-[28px]">
                       {p.name}
                     </span>
@@ -210,9 +219,14 @@ export default function Home() {
               <br />
               brand stand out.
             </p>
-            <a href={site.linkedin} className="rounded-full bg-orange-deep px-7 py-4 font-semibold text-ink transition-colors duration-300 ease-out hover:bg-peach">
-              Connect on LinkedIn ↗
-            </a>
+            <div className="flex flex-wrap gap-3">
+              <a href={site.linkedin} className="rounded-full bg-orange-deep px-7 py-4 font-semibold text-ink transition-colors duration-300 ease-out hover:bg-peach">
+                Connect on LinkedIn ↗
+              </a>
+              <a href={site.github} className="rounded-full border border-white/25 px-7 py-4 font-semibold text-white transition-colors duration-300 ease-out hover:border-orange hover:text-orange">
+                GitHub ↗
+              </a>
+            </div>
           </div>
         </footer>
       </main>
