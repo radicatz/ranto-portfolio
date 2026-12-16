@@ -188,7 +188,7 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
 
 ### Phase 5 — Polish
 - [ ] Page titles, descriptions and share preview images (for LinkedIn and WhatsApp links)
-- [ ] Favicon
+- [x] Favicon: the R of the "Ranto." logo (Instrument Serif Italic, orange on ink) as `app/favicon.ico` (16, 32, 48 px), `app/icon.svg` and `app/apple-icon.png` (180 px)
 - [ ] Sitemap and robots.txt
 - [ ] Color contrast check (orange text on the dark background)
 - [ ] Keyboard navigation and focus states
