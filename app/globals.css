@@ -6,15 +6,11 @@
   --color-orange: #f05a2d;
   --color-orange-deep: #f05623;
   --color-peach: #ffcc81;
-  --color-cream: #f4efe6;
 
   --font-sans: var(--nf-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-instrument: var(--nf-instrument), Georgia, serif;
-  --font-fraunces: var(--nf-fraunces), Georgia, serif;
-  --font-bricolage: var(--nf-bricolage), ui-sans-serif, sans-serif;
 
   --animate-float: float 7s ease-in-out infinite;
-  --animate-marquee: marquee 28s linear infinite;
   /* Figma: hero Frame Step=1 → Step=2, Smart Animate, ease-out, 0.8s, on load */
   --animate-settle: settle 0.8s cubic-bezier(0, 0, 0.58, 1) both;
 
@@ -33,15 +29,6 @@
     }
     50% {
       translate: 0 -12px;
-    }
-  }
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
     }
   }
 }

@@ -7,26 +7,26 @@ import { ProjectCover } from "@/components/ProjectCover";
 import { PageTransition, SLIDE_IN } from "@/components/motion/PageTransition";
 import { projects } from "@/content/projects";
 
-// Placeholder project page for Direction A, so the click → slide-in transition and the
+// Project page. For now it shows the cover and basics, so the click → slide-in transition and the
 // Home / Back to Top buttons can be tried. The full case study sections come in Phase 4.
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/preview/a/work/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  return { title: project ? `${project.name} — Direction A` : "Not found" };
+  return { title: project ? `${project.name} — Ranto Paskawan Lubis` : "Not found" };
 }
 
 // The shell (dark page + Home / Back to Top) is shared by every project, so it slides in
 // instantly; the project itself reads the URL inside <Suspense> and fills in right after.
-export default function ProjectPage({ params }: PageProps<"/preview/a/work/[slug]">) {
+export default function ProjectPage({ params }: PageProps<"/work/[slug]">) {
   return (
     <PageTransition>
       <main id="top" className="min-h-svh bg-ink text-white">
-        <FloatingNav homeHref="/preview/a" />
+        <FloatingNav homeHref="/" />
         <Suspense fallback={<ProjectSkeleton />}>
           <ProjectContent params={params} />
         </Suspense>
@@ -46,7 +46,7 @@ function ProjectSkeleton() {
   );
 }
 
-async function ProjectContent({ params }: { params: PageProps<"/preview/a/work/[slug]">["params"] }) {
+async function ProjectContent({ params }: { params: PageProps<"/work/[slug]">["params"] }) {
   const { slug } = await params;
   const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
@@ -93,7 +93,7 @@ async function ProjectContent({ params }: { params: PageProps<"/preview/a/work/[
         </section>
       )}
 
-      <Link href={`/preview/a/work/${next.slug}`} transitionTypes={[SLIDE_IN]} className="group block border-t border-white/15">
+      <Link href={`/work/${next.slug}`} transitionTypes={[SLIDE_IN]} className="group block border-t border-white/15">
         <span className="mx-auto flex max-w-[1440px] items-end justify-between px-6 py-16 md:px-16">
           <span>
             <span className="block text-sm text-white/50">Next project</span>

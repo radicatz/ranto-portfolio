@@ -122,7 +122,7 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
 ### Phase 2 — Visual redesign
 - [x] Make 2–3 design directions (fonts, colors, layout) as live preview pages, starting from the current orange, dark and cream palette: `/preview/a` (evolved original), `/preview/b` (editorial paper), `/preview/c` (bold grid)
 - [x] Recreate the Figma prototype interactions in Direction A (load, hover, click-to-slide, Home / Back to Top)
-- [ ] Pick one direction, or combine parts of several
+- [x] Pick one direction: **A (evolved original)**. Now the real site at `/` and `/work/[slug]`; B and C removed (still in git history, commit `d597d5d`)
 - [ ] Lock in design tokens: color palette, type scale, spacing, corner radii
 - [ ] Sketch the phone layout for the Home hero (the circles around the photo won't fit at 375px; likely a project list or grid instead)
 
@@ -174,6 +174,7 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
 
 ### Phase 6 — Launch
 - [ ] "View my Resume" links to LinkedIn (decided: no CV PDF on the site)
+- [ ] Remove `robots: noindex` from `app/layout.tsx` so search engines can index the site
 - [ ] Test on a real phone (Android and/or iPhone)
 - [ ] Final review of every page
 - [ ] Update the "Portfolio" link in the CV and LinkedIn to the live address
@@ -202,7 +203,7 @@ d:\Ranto\Portfolio
 └── PLAN.md
 ```
 
-While the design direction is being chosen, the previews live at `app/preview/{a,b,c}` with a placeholder project page at `app/preview/a/work/[slug]`, and the site root lists the three directions.
+Current state: Direction A is the home page (`app/page.tsx`); `app/work/[slug]/page.tsx` shows each project's cover and basics until the full case studies are built in Phase 4.
 
 Each case study is a list of section blocks in `content/projects/`, so adding a new project means adding one content file and its images. No new page code is needed.
 
@@ -236,4 +237,4 @@ Each case study is a list of section blocks in `content/projects/`, so adding a 
 - **Vercel Hobby:** free, for personal, non-commercial sites, which a portfolio is. Bandwidth limits are far above what a portfolio uses.
 - **GitHub:** free. Keep single files under 100 MB, so large videos go to YouTube or Vimeo.
 - **Custom domain:** optional, later, ~$10–15/yr. Connecting it to Vercel takes a few minutes and needs no code changes.
-- **Figma MCP (Starter plan):** limited tool calls. The limit was hit on 2026-12-16 while reading the prototype, so batch Figma exports and expect pauses until it resets (or upgrade the plan).
+- **Official Figma MCP (Starter plan):** limited tool calls; the limit was hit on 2026-12-16. Replaced by **figma-console-mcp** (southleft, free, open source), which works through a plugin running inside Figma Desktop. Its Figma REST API features still follow Figma's API rate limits.
