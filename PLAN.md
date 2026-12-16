@@ -19,6 +19,10 @@ Rebuild the Figma portfolio as a real website, revise it along the way, and host
 | Hosting | **Vercel Hobby (free)** on a `*.vercel.app` address |
 | Domain | None for now, since budget is zero. A custom domain (~$10–15/yr) can be added later without rebuilding. |
 | Code hosting | GitHub (free). Every push deploys automatically. |
+| Resume | "View my Resume" links to **LinkedIn**. No CV PDF on the site. |
+| Software development | New section next to the design work: IPP OrderFlow, Aga Portfolio Website, SGSI LIMS |
+| Fonts | PP Editorial New (Figma) needs a paid licence for web use; previews use **Instrument Serif** (free) instead. Body text stays Plus Jakarta Sans. |
+| Interactions | Recreate the Figma prototype: circles settle in on load, hover reveals the project, click slides the project page in from the top, Home and Back to Top buttons on project pages |
 
 ---
 
@@ -29,7 +33,7 @@ Rebuild the Figma portfolio as a real website, revise it along the way, and host
 | Page | Figma frame | Content instance | Full height | Notes |
 |---|---|---|---|---|
 | Home | `217:1445` | — | 1024 | Hero "Standing Out your Brand?", intro, photo, 6 project circles. Two hero states in `1833:12788` (Step=1 / Step=2) |
-| Bayern Munchen | `80:338` | `80:20` | 23,934 | ⚠️ First screen renders blank white |
+| Bayern Munchen | `80:338` | `80:20` | 23,934 | "FC Bayern Munchen Rebranding Concept". First screen is a logo animation GIF (exported as MP4) |
 | Vienna | `146:357` | `146:676` | 12,871 | Sections: Cover, Context, Logo Variation, Mockup, Carousel, Motion, Photo, Flyer |
 | Chateau | `165:16105` | `165:16495` | 13,670 | |
 | Medan Central Market | `212:2458` | `212:2459` | 11,839 | |
@@ -48,7 +52,19 @@ Rebuild the Figma portfolio as a real website, revise it along the way, and host
 ### Components
 - Floating buttons: **Home** / **Back to Top** (`1941:7046`)
 - Back Icon (`291:1617`)
-- `Frame/01–06/Active` slide layouts (`1884:2668`, `1905:2980`, `1905:3043`, `1905:3126`, `1936:3122`, `1936:3123`): travel-style pages. **Open question:** are these part of the portfolio?
+- `Frame/01–06/Active` slide layouts (`1884:2668`, `1905:2980`, `1905:3043`, `1905:3126`, `1936:3122`, `1936:3123`): components used inside the SMF case study
+- Circle hover states: component set `279:3600` (one photo per project under a peach wash, plus a "View Project" state)
+
+### Projects page (`238:2187`)
+The source for every case study: the main components (Bayern Munchen `80:18`, Vienna `146:356`, Chateau `165:16104`, MCM `212:2457`, Enine sections, SMF "DS Modest – Overview" `1815:2852`) plus loose source frames (Bayern Background, Logo Animation `244:4731`, Logo Rationale, Feed, Merch; Enine Social Media, Banner, Photography, Website Design; SMF Stories, Batik Animation). Export images from here in Phase 3.
+
+### Prototype interactions (Home)
+| Trigger | What happens | Figma timing |
+|---|---|---|
+| Page load | Hero circles move from Step=1 to Step=2 | Smart Animate, ease-out, 0.8s |
+| Hover a circle | Switches to its hover state (project photo under a peach wash) | Smart Animate, ease-out, 0.3s |
+| Click a circle | Opens the project page, sliding in from the top | Slide In (top), ease-out, 0.3s |
+| Click "View my Resume" | Opens the CV, sliding in from the top | Slide In (top), gentle, 1.0s (now links to LinkedIn) |
 
 ---
 
@@ -60,7 +76,7 @@ Rebuild the Figma portfolio as a real website, revise it along the way, and host
 - [ ] "Chateau" and "SMF" circles overlap the photo. Check whether that's intended.
 
 ### Bayern Munchen
-- [ ] The top 1024px (frame and instance) renders blank white, while every other case study opens with a cover image. Check for a missing or broken image fill.
+- [x] ~~The top 1024px renders blank white.~~ Not a bug: it's a logo animation GIF, which Figma screenshots show as its first (white) frame. Exported as `public/videos/bayern-logo-animation.mp4` (377 KB, was a 4.7 MB GIF); the last frame is the cover image.
 
 ### CV
 - [ ] "Sriwijaya **Univerisy**" → "Sriwijaya **University**" (page 2)
@@ -80,10 +96,11 @@ Rebuild the Figma portfolio as a real website, revise it along the way, and host
 ## 4. Phases
 
 ### Phase 0 — Setup
-- [ ] Create the Next.js project in `d:\Ranto\Portfolio`
-- [ ] Initialize Git and create a GitHub repository
-- [ ] Create a free Vercel account and import the GitHub repo (one-time browser sign-in)
-- [ ] Deploy a placeholder page to confirm the pipeline works
+- [x] Create the Next.js project in `d:\Ranto\Portfolio` (Next.js 16, Tailwind CSS v4)
+- [x] Initialize Git and make the first commit
+- [x] GitHub and Vercel accounts (done by Ranto)
+- [ ] Create the GitHub repository and push
+- [ ] Import the GitHub repo in Vercel
 - [ ] Confirm the `*.vercel.app` project name
 
 **Done when:** a placeholder page is live, and pushing a change updates it automatically.
@@ -94,12 +111,17 @@ Rebuild the Figma portfolio as a real website, revise it along the way, and host
 - [ ] Write a new Home intro
 - [ ] Decide which of the 6 projects stay, and in what order
 - [ ] Decide whether Qurious Media work gets its own case study
-- [ ] Fix or replace the Bayern Munchen cover
+- [x] Bayern Munchen cover (last frame of the logo animation)
+- [ ] Confirm the sector and scope tags on each project (current ones are drafts in `content/projects.ts`)
+- [x] Software development section: IPP OrderFlow, Aga Portfolio Website, SGSI LIMS (`content/dev-projects.ts`)
+- [ ] Decide the site title: "Graphic Designer" only, or something like "Graphic Designer & Developer" now that code projects are included
+- [ ] Real LinkedIn profile URL (placeholder in `lib/site.ts`)
 
 **Done when:** all page text is final and approved.
 
 ### Phase 2 — Visual redesign
-- [ ] Make 2–3 design directions (fonts, colors, layout) as live preview pages, starting from the current orange, dark and cream palette
+- [x] Make 2–3 design directions (fonts, colors, layout) as live preview pages, starting from the current orange, dark and cream palette: `/preview/a` (evolved original), `/preview/b` (editorial paper), `/preview/c` (bold grid)
+- [x] Recreate the Figma prototype interactions in Direction A (load, hover, click-to-slide, Home / Back to Top)
 - [ ] Pick one direction, or combine parts of several
 - [ ] Lock in design tokens: color palette, type scale, spacing, corner radii
 - [ ] Sketch the phone layout for the Home hero (the circles around the photo won't fit at 375px; likely a project list or grid instead)
@@ -109,7 +131,8 @@ Rebuild the Figma portfolio as a real website, revise it along the way, and host
 **Done when:** one direction is approved and its tokens are written down.
 
 ### Phase 3 — Images and video
-- [ ] Export photos and mockups from Figma at 2×, organized by project
+- [ ] Export photos and mockups from Figma at 2×, organized by project (from the Projects page)
+- [ ] Export the six circle hover photos (`279:3600`) and the Streamline Home / Back to Top icons
 - [ ] Compress Motion and Videography clips to MP4 (target under ~10 MB each). Put longer videos on YouTube or Vimeo (free) and embed them.
 - [ ] Write alt text for every image
 
@@ -149,8 +172,8 @@ Rebuild the Figma portfolio as a real website, revise it along the way, and host
 
 **Done when:** Lighthouse scores are 90+ and share previews look right.
 
-### Phase 6 — CV and launch
-- [ ] Export a **public CV PDF** for "View my Resume", without the street address or phone number. Email and LinkedIn are enough for a public file.
+### Phase 6 — Launch
+- [ ] "View my Resume" links to LinkedIn (decided: no CV PDF on the site)
 - [ ] Test on a real phone (Android and/or iPhone)
 - [ ] Final review of every page
 - [ ] Update the "Portfolio" link in the CV and LinkedIn to the live address
@@ -174,11 +197,12 @@ d:\Ranto\Portfolio
 │   └── Footer.tsx
 ├── content/
 │   └── projects/             # one file per project: title, text, list of sections
-├── public/
-│   ├── images/<project>/     # exported images
-│   └── cv/                   # public CV PDF
+├── assets/images/<project>/  # exported images (imported in code, optimized by Next.js)
+├── public/videos/            # MP4s (logo animations, motion clips)
 └── PLAN.md
 ```
+
+While the design direction is being chosen, the previews live at `app/preview/{a,b,c}` with a placeholder project page at `app/preview/a/work/[slug]`, and the site root lists the three directions.
 
 Each case study is a list of section blocks in `content/projects/`, so adding a new project means adding one content file and its images. No new page code is needed.
 
@@ -186,23 +210,24 @@ Each case study is a list of section blocks in `content/projects/`, so adding a 
 
 ## 6. Needed from Ranto
 
-- [ ] Sign in once to GitHub and Vercel (Phase 0)
-- [ ] New Home intro text, or approval of a draft (Phase 1)
+- [x] Sign in once to GitHub and Vercel (Phase 0)
+- [ ] GitHub repository URL for this site, or permission to create one (Phase 0)
+- [ ] LinkedIn profile URL (Phase 1)
+- [ ] New Home intro text, or approval of the draft in `lib/site.ts` (Phase 1)
 - [ ] Which projects to keep, and their order (Phase 1)
 - [ ] Qurious Media images and text, if it gets a case study (Phase 1)
-- [ ] The Bayern Munchen cover image (Phase 1)
 - [ ] Pick a design direction (Phase 2)
 - [ ] Source video files, if the Figma versions are previews only (Phase 3)
 - [ ] Final review before launch (Phase 6)
 
 ---
 
-## 7. Open questions
+## 7. Answered questions
 
-1. Are the `Frame/01–06/Active` travel-style pages part of the portfolio, or a separate project?
-2. Is the Bayern Munchen blank cover intentional?
-3. Public CV PDF without the address and phone number (recommended), or link to LinkedIn instead?
-4. Redesign in live preview pages (recommended) or in Figma first?
+1. `Frame/01–06/Active` pages: components used inside SMF, not a separate project.
+2. Bayern Munchen blank cover: it's a logo animation GIF.
+3. Resume: link to LinkedIn, no CV PDF.
+4. Redesign: as live preview pages.
 
 ---
 
@@ -211,3 +236,4 @@ Each case study is a list of section blocks in `content/projects/`, so adding a 
 - **Vercel Hobby:** free, for personal, non-commercial sites, which a portfolio is. Bandwidth limits are far above what a portfolio uses.
 - **GitHub:** free. Keep single files under 100 MB, so large videos go to YouTube or Vimeo.
 - **Custom domain:** optional, later, ~$10–15/yr. Connecting it to Vercel takes a few minutes and needs no code changes.
+- **Figma MCP (Starter plan):** limited tool calls. The limit was hit on 2026-12-16 while reading the prototype, so batch Figma exports and expect pauses until it resets (or upgrade the plan).
