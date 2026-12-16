@@ -6,9 +6,12 @@ import type { CaseStudy, Decor, Heading, Picture, Profile, Section, Theme, Tile 
 import { Accounts } from "./Accounts";
 import { AutoplayVideo } from "./AutoplayVideo";
 import { Carousel } from "./Carousel";
+import { Flipbook } from "./Flipbook";
 import { Gallery } from "./Gallery";
+import { Palette } from "./Palette";
 import { ScrollWindow } from "./ScrollWindow";
 import { Slideshow } from "./Slideshow";
+import { Zones } from "./Zones";
 
 // Layouts for each section kind in content/case-studies/types.ts. Every picture and text block
 // animates in as it scrolls into view (components/motion/Reveal.tsx); items in a grid are staggered.
@@ -50,6 +53,26 @@ function SectionView({ section, number }: { section: Section; number: number }) 
         </>
       );
     case "logos":
+      // More than three: a grid, each logo at its size in the Figma frame (wide lockups wider, stacked ones taller).
+      if (section.logos.length > 3)
+        return (
+          <Band theme={section.theme} className="py-24 md:py-36">
+            <SectionHeading heading={section.heading} number={number} />
+            <div className="mx-auto mt-16 grid max-w-[1180px] grid-cols-2 items-center justify-items-center gap-x-6 gap-y-16 px-6 md:mt-24 md:grid-cols-3 md:gap-y-28 md:px-16">
+              {section.logos.map((logo, i) => (
+                <Reveal key={i} variant="drop" delay={(i % 3) * STAGGER} className="flex w-full justify-center">
+                  <Image
+                    src={logo.src}
+                    alt={logo.alt}
+                    sizes="300px"
+                    className="h-auto transition-transform duration-500 ease-out hover:scale-105"
+                    style={{ width: `min(100%, ${Math.round(logo.src.width * 1.2)}px)` }}
+                  />
+                </Reveal>
+              ))}
+            </div>
+          </Band>
+        );
       return (
         <Band theme={section.theme} className="py-24 md:py-36">
           <SectionHeading heading={section.heading} number={number} />
@@ -476,6 +499,149 @@ function SectionView({ section, number }: { section: Section; number: number }) 
               </Reveal>
             ))}
           </div>
+        </Band>
+      );
+    case "film": {
+      const { width, height } = section.clip.poster;
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <SectionHeading heading={section.heading} number={number} />
+          <div className={`relative mx-auto mt-12 px-6 md:mt-16 md:px-16 ${section.crop ? "max-w-[1180px]" : "max-w-[1440px]"}`}>
+            <Reveal variant="image" className="relative overflow-hidden" style={{ aspectRatio: section.crop ?? `${width} / ${height}` }}>
+              <AutoplayVideo src={section.clip.src} poster={section.clip.poster.src} label={section.clip.alt} className="size-full object-cover" />
+            </Reveal>
+          </div>
+        </Band>
+      );
+    }
+    case "emblem": {
+      const [left, right] = section.sides;
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <SectionHeading heading={section.heading} number={number} />
+          {/* Figma "Logo Animation": the animated mark in a circle between the orange and green wordmarks. */}
+          <div className="relative mx-auto mt-16 grid max-w-[1440px] grid-cols-2 items-center gap-x-8 gap-y-14 px-6 md:mt-24 md:grid-cols-[1fr_auto_1fr] md:gap-x-14 md:px-16">
+            <Reveal variant="drop" className="col-span-2 mx-auto w-[68vw] max-w-[380px] md:col-span-1 md:col-start-2 md:row-start-1 md:w-[27vw]">
+              <div className="aspect-square overflow-hidden rounded-full bg-white shadow-[0_30px_60px_-24px_rgba(0,0,0,0.35)]">
+                <AutoplayVideo src={section.clip.src} poster={section.clip.poster.src} label={section.clip.alt} className="size-full object-cover" />
+              </div>
+            </Reveal>
+            <Reveal delay={STAGGER} className="md:col-start-1 md:row-start-1 md:justify-self-end">
+              <Image src={left.src} alt={left.alt} sizes="300px" className="h-auto w-full max-w-[300px]" />
+            </Reveal>
+            <Reveal delay={STAGGER * 2} className="md:col-start-3 md:row-start-1">
+              <Image src={right.src} alt={right.alt} sizes="300px" className="h-auto w-full max-w-[300px]" />
+            </Reveal>
+          </div>
+        </Band>
+      );
+    }
+    case "parts":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <SectionHeading heading={section.heading} number={number} />
+          <ul className="relative mx-auto mt-16 grid max-w-[1180px] grid-cols-1 gap-16 px-6 sm:grid-cols-3 sm:gap-8 md:mt-24 md:px-16">
+            {section.parts.map((p, i) => (
+              <Reveal as="li" key={p.label} delay={i * STAGGER} className="group text-center">
+                <Image
+                  src={p.picture.src}
+                  alt={p.picture.alt}
+                  sizes="180px"
+                  className="mx-auto h-auto w-36 transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-6 md:w-44"
+                />
+                <p className="mt-8 font-instrument text-3xl italic text-(--accent) md:text-4xl">{p.label}</p>
+                <p className="mx-auto mt-3 max-w-xs text-base font-light leading-relaxed opacity-85 md:text-lg">{p.text}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </Band>
+      );
+    case "palette":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <SectionHeading heading={section.heading} number={number} />
+          <Palette main={section.main} families={section.families} />
+        </Band>
+      );
+    case "motifs": {
+      // Each icon gets the next colour in the list, so neighbours differ.
+      const starts = section.groups.map((_, gi) => section.groups.slice(0, gi).reduce((n, g) => n + g.motifs.length, 0));
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <SectionHeading heading={section.heading} number={number} />
+          {/* Figma "Graphic Elements": each group's motifs, the photo above and the icon drawn from it below. */}
+          <ul className="relative mx-auto mt-16 flex max-w-[1440px] flex-wrap gap-x-6 gap-y-12 px-6 md:mt-24 md:gap-x-10 md:gap-y-16 md:px-16">
+            {section.groups.map((g, gi) => (
+              <li key={g.name} className="border-l border-current/15 pl-4 md:pl-6">
+                <Reveal as="p" delay={(gi % 4) * 80} className="text-xs uppercase tracking-[0.2em] text-(--accent) md:text-sm">
+                  {g.name}
+                </Reveal>
+                <ul className="mt-4 flex gap-3 md:gap-5">
+                  {g.motifs.map((m, k) => (
+                    <li key={k}>
+                      <Reveal
+                        as="figure"
+                        variant="drop"
+                        delay={(gi % 4) * 80 + k * 60}
+                        className="group w-16 md:w-20"
+                        style={{ "--c": section.colors[(starts[gi] + k) % section.colors.length] } as CSSProperties}
+                      >
+                        <div className="overflow-hidden rounded-md ring-1 ring-black/10">
+                          <Image
+                            src={m.photo.src}
+                            alt={m.photo.alt}
+                            sizes="80px"
+                            className="block aspect-square w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                          />
+                        </div>
+                        {/* The icon is an SVG used as a mask, so it can take the brand colour on hover. */}
+                        <span
+                          role="img"
+                          aria-label={`${g.name} icon drawn from it`}
+                          className="mt-3 block aspect-square w-full bg-current transition-[background-color,scale] duration-300 ease-out group-hover:scale-110 group-hover:bg-(--c)"
+                          style={{
+                            maskImage: `url(${m.icon.src})`,
+                            WebkitMaskImage: `url(${m.icon.src})`,
+                            maskSize: "contain",
+                            WebkitMaskSize: "contain",
+                            maskRepeat: "no-repeat",
+                            WebkitMaskRepeat: "no-repeat",
+                            maskPosition: "center",
+                            WebkitMaskPosition: "center",
+                          }}
+                        />
+                      </Reveal>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </Band>
+      );
+    }
+    case "flipbook":
+      return (
+        <>
+          {section.heading && section.theme && (
+            <Band theme={section.theme} className="pt-24 pb-16 md:pt-36 md:pb-24">
+              <SectionHeading heading={section.heading} number={number} />
+            </Band>
+          )}
+          <section className="relative overflow-hidden" style={{ backgroundColor: section.theme?.bg }}>
+            <Reveal variant="fade">
+              <Flipbook frames={section.frames} interval={section.interval} label={section.heading?.eyebrow.toLowerCase() ?? "animation"} />
+            </Reveal>
+          </section>
+        </>
+      );
+    case "zones":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <SectionHeading heading={section.heading} number={number} />
+          <Reveal variant="fade" delay={STAGGER}>
+            <Zones zones={section.zones} interval={section.interval} />
+          </Reveal>
         </Band>
       );
     case "statement":

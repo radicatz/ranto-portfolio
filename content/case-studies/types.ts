@@ -64,6 +64,18 @@ export type Account = { network: string; handle: string; url: string; mockup: Pi
 /** A video's cover, linking to where the video plays. */
 export type Reel = { cover: Picture; title: string; url: string; source: string };
 
+/** A brand colour; `name` is optional. */
+export type Swatch = { hex: string; name?: string };
+
+/** A traditional motif and the single-colour icon drawn from it (an SVG used as a mask, so it can take any colour). */
+export type Motif = { photo: Picture; icon: StaticImageData };
+
+/** One part of a logo and what it stands for. */
+export type Part = { picture: Picture; label: string; text: string };
+
+/** One zone of a place, with its colour and a picture of it. */
+export type Zone = { name: string; color: string; picture: Picture };
+
 export type Section =
   /** Parent logo beside the brands it holds, with an optional pattern strip scrolling down the side. */
   | { kind: "brands"; heading: Heading; theme: Theme; parent: Picture; brands: Brand[]; ribbon?: StaticImageData }
@@ -117,7 +129,21 @@ export type Section =
   /** Collaborations: a tile per guest, cross-fading through their photos, with their name. */
   | { kind: "people"; heading: Heading; theme: Theme; people: { name: string; photos: Picture[] }[] }
   /** Device mockups side by side, each opening the live prototype. */
-  | { kind: "devices"; heading: Heading; theme: Theme; screens: { label: string; picture: Picture; url: string }[] };
+  | { kind: "devices"; heading: Heading; theme: Theme; screens: { label: string; picture: Picture; url: string }[] }
+  /** One wide looping clip under the heading, e.g. a logo being constructed. `crop` (width / height) trims empty edges. */
+  | { kind: "film"; heading: Heading; theme: Theme; clip: Clip & { src: string }; crop?: number }
+  /** The logo animation in a circle, between two versions of the wordmark. */
+  | { kind: "emblem"; heading: Heading; theme: Theme; clip: Clip & { src: string }; sides: [Picture, Picture] }
+  /** The parts of a logo, each with what it stands for. */
+  | { kind: "parts"; heading: Heading; theme: Theme; parts: Part[] }
+  /** The colour palette: main colours as tall bars, then families of tints. Click a colour to copy it. */
+  | { kind: "palette"; heading: Heading; theme: Theme; main: Swatch[]; families: { name: string; swatches: Swatch[] }[] }
+  /** Traditional motifs by group, each above the icon drawn from it; the icon takes one of `colors` on hover. */
+  | { kind: "motifs"; heading: Heading; theme: Theme; groups: { name: string; motifs: Motif[] }[]; colors: string[] }
+  /** Edge-to-edge frames that cut from one to the next on a timer (Figma: After delay → Change to, instant). */
+  | { kind: "flipbook"; heading?: Heading; theme?: Theme; frames: Picture[]; interval: number }
+  /** A place's zones in tabs, each with its own colour; it moves through them on its own until one is picked. */
+  | { kind: "zones"; heading: Heading; theme: Theme; zones: Zone[]; interval: number };
 
 export type CaseStudy = {
   /** Full-screen picture at the top of the page. `position` is a CSS object-position for narrow screens' crop. */
