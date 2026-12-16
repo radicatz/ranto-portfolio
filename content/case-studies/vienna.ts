@@ -34,8 +34,7 @@ import canopy from "@/assets/images/work/vienna/canopy.jpg";
 import flyers from "@/assets/images/work/vienna/flyers.jpg";
 import phoneFeed from "@/assets/images/work/vienna/phone-feed.webp";
 import phoneProfile from "@/assets/images/work/vienna/phone-profile.webp";
-import sunOrange from "@/assets/images/work/vienna/sun-orange.svg";
-import sunLeaf from "@/assets/images/work/vienna/sun-leaf.svg";
+import sun from "@/assets/images/work/vienna/sun.svg";
 
 // Source: Figma "Projects" page, component "Vienna" (146:356).
 // Copy is a draft based on the original Figma text; check it before launch.
@@ -44,6 +43,10 @@ const white: Theme = { bg: "#ffffff", text: "#1c1c1c", accent: "#285a28" };
 const paper: Theme = { bg: "#f4efe3", text: "#1c1c1c", accent: "#285a28" };
 const yellow: Theme = { bg: "#fad264", text: "#1c1c1c", accent: "#285a28", texture: true };
 const green: Theme = { bg: "#285a28", text: "#ffffff", accent: "#fad264", texture: true };
+
+// The sun pattern, whole, placed where each Figma frame has it; the band cuts off what falls outside.
+const ORANGE = "#f05a2d";
+const LEMON = "#faeb0f";
 
 export const vienna: CaseStudy = {
   cover: { src: cover, alt: "Vienna logo, a tree inside an arch, on a deep green background" },
@@ -100,7 +103,8 @@ export const vienna: CaseStudy = {
         title: "A feed full of light",
         body: "Posts pair everyday moments with the arch and the sun pattern, mixing lifestyle photography, the masterplan and short reads on green living, so the feed feels open, green and warm.",
       },
-      decor: [{ src: sunOrange, corner: "bottom-right" }],
+      // Figma: behind the first post on the right, peeking out above it and to the right.
+      decor: [{ src: sun, color: ORANGE, corner: "top-right", offset: [0.32, 0.18] }],
       left: [
         { src: aerial, alt: "Aerial render of the Vienna masterplan surrounded by forest" },
         { src: environment, alt: "Instagram post “Efek Lingkungan Terhadap Kehidupan Manusia” with a man reading inside an arch frame" },
@@ -159,17 +163,16 @@ export const vienna: CaseStudy = {
       heading: {
         eyebrow: "Motion",
         title: "Moments that move",
-        body: "Short loops for social media: a brand film that travels through forest, mist and water before the logo grows into place, and quiet cinemagraphs like steam rising from a morning coffee.",
+        body: "Short loops for social media: a brand film that travels through forest, mist and water before the logo grows into place, the sun pattern spinning up around the emblem, and quiet cinemagraphs like steam rising from a morning coffee.",
       },
-      decor: [
-        { src: sunLeaf, corner: "bottom-right" },
-        { src: sunLeaf, corner: "bottom-left", rotate: 90 },
-      ],
+      // Figma centres it on the frame's top-left corner; here that corner holds the heading, so it sits
+      // on the bottom-left one instead.
+      decor: [{ src: sun, color: LEMON, corner: "bottom-left", offset: [0, 0], rotate: 31, spin: true }],
       clips: [
         { src: "/videos/vienna/motion-1.mp4", poster: motion1, alt: "Brand film: forest, mist and water footage ending on the Vienna logo" },
-        // Source GIF is over the export limit; poster only until the original file is added.
-        { poster: motion2, alt: "Girl blowing bubbles, with the line “Memories Made and Shared”" },
-        { poster: motion3, alt: "Orange sun pattern" },
+        // Built from Ranto's frame sequence (Vienna/PNG/Gif); replaces the bubbles loop, whose source isn't available.
+        { src: "/videos/vienna/motion-2.mp4", poster: motion2, alt: "A boy in a red cape and boxing gloves throws a punch as his shadow moves on the wall, with the line “Live by the Dream”" },
+        { src: "/videos/vienna/motion-3.mp4", poster: motion3, alt: "Orange sun pattern turning around the Vienna emblem, which settles into the logo" },
         { src: "/videos/vienna/motion-4.mp4", poster: motion4, alt: "Cinemagraph of steam rising from a coffee cup, with the line “an Inspiring Morning”" },
       ],
     },
@@ -198,6 +201,7 @@ export const vienna: CaseStudy = {
       { src: phoneFeed, alt: "Phone showing a Vienna Instagram post of a forest canopy" },
       { src: phoneProfile, alt: "Phone showing the Vienna Instagram profile grid and highlights" },
     ],
-    decor: [{ src: sunLeaf, corner: "top-right", rotate: -90 }],
+    // Behind the phones, as in the Figma "Thank you" frame.
+    decor: [{ src: sun, color: LEMON, corner: "bottom-left", at: { x: "56%", y: "64%" }, spin: true }],
   },
 };

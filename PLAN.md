@@ -76,7 +76,7 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
 - [ ] "Chateau" and "SMF" circles overlap the photo. Check whether that's intended.
 
 ### Bayern Munchen
-- [x] ~~The top 1024px renders blank white.~~ Not a bug: it's a logo animation GIF, which Figma screenshots show as its first (white) frame. Exported as `public/videos/bayern-logo-animation.mp4` (377 KB, was a 4.7 MB GIF); the last frame is the cover image.
+- [x] ~~The top 1024px renders blank white.~~ Not a bug: it's a logo animation GIF, which Figma screenshots show as its first (white) frame. Its last frame is the cover image; the case study now draws the animation live in SVG instead of playing a video.
 
 ### CV
 - [ ] "Sriwijaya **Univerisy**" → "Sriwijaya **University**" (page 2)
@@ -135,7 +135,9 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
 ### Phase 3 — Images and video
 - [ ] Export photos and mockups from Figma at 2×, organized by project (from the Projects page)
   - [x] Vienna → `assets/images/work/vienna/` (36 files, ~6.5 MB), clips → `public/videos/vienna/`
-  - [ ] Two Vienna motion GIFs (43 MB and 34 MB) are over the export tool's 32 MB limit and show a still frame for now: need the source files, or `FIGMA_ACCESS_TOKEN` set so they can be fetched
+  - [x] ~~Two Vienna motion GIFs over the export tool's limit~~ Rebuilt from Ranto's source files: the brand film (1080 px), the "Live by the Dream" boxer clip (from its PNG frames; it replaces the bubbles clip) and the sun logo animation
+- [x] High-quality assets from Ranto's source folders (`<project>/<source folder>/`, gitignored, several GB) replaced 31 Figma exports: Bayern stories, posts, jersey, stadium, posters, tickets, bus and apparel; Vienna flags, banners, flyers and T-shirt; MCM posters, merchandise, billboard and the 4 murals. Chateau's sources are no sharper, so it keeps the Figma exports. Bayern's merch collages are Figma layouts, so they stay too.
+- [x] Bayern logo animation: the MP4 is gone; the construction (grid, circles, axes, outline, fill) is drawn live in SVG (`components/case-study/Construction.tsx`)
   - [x] SMF → `assets/images/work/smf/` (61 files, ~2.9 MB): 24 DS Modest feed posts, 13 stories, 6 Empower Her posts, prints, cut-outs, logos, batik tile and doodles (SVG)
   - [x] Enine → `assets/images/work/enine/` (90 files, ~9.6 MB): identity posters, 16 story highlights, the three social accounts (mockups and full-page captures), collaterals, 17 photos, reel covers, 7 collaboration sets, website mockups and the logo (SVG)
   - [x] Medan Central Market → `assets/images/work/mcm/` (82 files, ~2.6 MB): cover, logo, wordmarks, logo variations, the three letter meanings, 27 motif photos with their 27 icons (SVG), 6 pattern frames (SVG), merchandise, billboard, posters and the 4 wall murals; logo construction and logo animation GIFs → `public/videos/mcm/` (MP4, 0.6 MB and 0.2 MB)
@@ -163,7 +165,10 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
   - [x] Added for Enine: `board` (tiles of any width: picture, cycling frames, scrollable page, or cut-out, with a row of round highlights), `accounts` (social account tabs with a phone mockup and a scrollable page), `gallery` (album tabs, large viewer, thumbnails), `reels` (video covers that open the video), `people` (cycling photo sets with names), `devices` (website mockups that open the Figma prototype)
   - [x] Pictures the Figma file links (social accounts, reels, website prototypes) open their link in a new tab
   - [x] Added for Medan Central Market: `film` (one wide looping clip), `emblem` (the logo animation in a circle between two wordmarks), `parts` (what each part of a logo means), `palette` (main colours and tint families; click to copy a hex code), `motifs` (traditional motifs above the icons drawn from them; icons take a brand colour on hover), `flipbook` (frames that cut on a timer, with pause), `zones` (zone tabs with their colours that tour on their own); `logos` lays out more than three logos as a grid
-  - [x] Added for Bayern Munchen: `strip` (a row of stories gliding to its end and back; holds on hover, pause button, a plain scrolling row for reduced motion) and a logo cover (the mark grows out of a dot on a colour field)
+  - [x] Added for Bayern Munchen: `strip` (a row of stories gliding to its end and back; holds on hover, pause button, a plain scrolling row for reduced motion), a logo cover (the mark grows out of a dot on a colour field) and `construction` (the logo drawn on its diamond grid, full width, in SVG)
+  - [x] SMF stories: the phone plays whichever story has just left the strip, 5 s each; hovering the phone or the strip holds both, and tapping the phone skips the strip ahead too (`components/case-study/StoryStage.tsx`)
+  - [x] SMF feed posts overlap and tilt like prints; hovering one picks it up (it rises to 4:5 over the row above, with a deeper shadow)
+  - [x] Decorations can be placed at a corner offset or a point, recoloured, and turned slowly (Vienna sun)
 - [x] Scroll reveal animations on every picture and text block (`components/motion/Reveal.tsx`); off for reduced motion
   - [x] Fixed: a block that was already above the screen (after a reload, a jump or a fast scroll) never appeared, and the videos inside it never started. Chrome's IntersectionObserver ignores elements hidden by their own clip-path, so reveals now measure their position directly.
 - [x] Section copy written for each case study section (drafts to check)
@@ -244,7 +249,7 @@ Each case study is a list of section blocks in `content/case-studies/<slug>.ts`,
 - [ ] Review the Chateau case study and its copy. Figma names two colours "Ivory Chiffon"; the second (#141A26) is called "Midnight" on the site for now. The two food photos come from Pexels and Unsplash, so the copy calls them photography direction, not shoots (Phase 4)
 - [ ] Review the Bayern Munchen case study and its copy. It is an unofficial concept for a real club, and the page says so ("Self-initiated concept", "not commissioned"). It shows the club's current crest in the before/after, and real players' photos in the stories and posts, as in the Figma file; decide whether that's fine to publish (Phase 4)
 - [ ] Add ranto-design.vercel.app in Vercel (Phase 0)
-- [ ] Source files for the two large Vienna motion GIFs, or a Figma token (Phase 3)
+- [x] Source files for the Vienna motion GIFs and high-quality assets (Phase 3)
 - [x] Pick a design direction (Phase 2)
 - [ ] Source video files, if the Figma versions are previews only (Phase 3)
 - [ ] Final review before launch (Phase 6)

@@ -18,6 +18,8 @@
   --animate-marquee: marquee 30s linear infinite;
   /* SMF batik strip (Figma: "Batik Animation", Start → End, linear): moves one tile per cycle. */
   --animate-ribbon: ribbon 5s linear infinite;
+  /* A decoration turning very slowly (the Vienna sun). */
+  --animate-turn: turn 150s linear infinite;
 
   @keyframes marquee {
     to {
@@ -36,6 +38,12 @@
     from {
       translate: var(--fx, 0) var(--fy, 0);
       rotate: var(--fr, 0deg);
+    }
+  }
+
+  @keyframes turn {
+    to {
+      rotate: 360deg;
     }
   }
 
@@ -167,34 +175,201 @@ html {
   }
 }
 
-/* ---------- Case study details ---------- */
-
-/* Posts cropped square that open to their full 4:5 on hover (Figma: Content=0X, State=Default → Hover,
-   Smart Animate, ease-out, 0.3s). Touch screens can't hover, so they show the full post. */
-.peek {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.14));
+/* A logo constructed live in SVG (components/case-study/Construction.tsx; from the Bayern After Effects
+   render). One 6 s cycle: grid 0.1–1.5 s, circles 0.6–1.7 s, axes 1.3–1.9 s, outline 1.4–2.8 s, fill and
+   wipe 2.7–3.2 s, hold, fade out from 5.4 s. Lines are drawn with pathLength="1" and a 1 1 dash.
+   Before it starts (and with reduced motion) only the finished mark shows. */
+.construct .construct-guides {
+  visibility: hidden;
+}
+.construct .construct-outline {
+  opacity: 0;
+}
+.construct[data-state="run"] .construct-guides {
+  visibility: visible;
+}
+.construct[data-state="run"] .construct-grid,
+.construct[data-state="run"] .construct-circle,
+.construct[data-state="run"] .construct-axis,
+.construct[data-state="run"] .construct-outline {
+  opacity: 1;
+  stroke-dasharray: 1 1;
+  /* Longhands: a shorthand without a name is rewritten to "none" by the CSS minifier. */
+  animation-duration: 6s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+.construct[data-state="run"] .construct-grid {
+  animation-name: bm-grid;
+}
+.construct[data-state="run"] .construct-circle {
+  animation-name: bm-circle;
+}
+.construct[data-state="run"] .construct-axis {
+  animation-name: bm-axis;
+}
+.construct[data-state="run"] .construct-outline {
+  animation-name: bm-outline;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+}
+.construct[data-state="run"] .construct-fill {
+  animation: bm-fill 6s linear infinite both;
+}
+.construct[data-state="run"] .construct-mark {
+  animation: bm-mark 6s linear infinite both;
+}
+.construct[data-state="run"] .construct-wipe {
+  transform-box: fill-box;
+  animation: bm-wipe 6s cubic-bezier(0.6, 0, 0.4, 1) infinite both;
+}
+.construct[data-paused] * {
+  animation-play-state: paused !important;
+}
+/* Each guide resets (at 60%) only after the wipe has hidden it, so a stagger delay never shows it early. */
+@keyframes bm-grid {
+  0%,
+  2% {
+    stroke-dashoffset: 1;
+  }
+  14%,
+  58% {
+    stroke-dashoffset: 0;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes bm-circle {
+  0%,
+  10% {
+    stroke-dashoffset: 1;
+  }
+  26%,
+  58% {
+    stroke-dashoffset: 0;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes bm-axis {
+  0%,
+  22% {
+    stroke-dashoffset: 1;
+  }
+  30%,
+  58% {
+    stroke-dashoffset: 0;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+/* Four dashes growing at once, so the outline is traced from several points as in the render. */
+@keyframes bm-outline {
+  0%,
+  24% {
+    stroke-dasharray: 0 0.25;
+    stroke-dashoffset: 0;
+  }
+  46%,
+  100% {
+    stroke-dasharray: 0.25 0;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes bm-fill {
+  0%,
+  45% {
+    fill-opacity: 0;
+  }
+  52%,
+  100% {
+    fill-opacity: 1;
+  }
+}
+@keyframes bm-mark {
+  0%,
+  90% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes bm-wipe {
+  0%,
+  46% {
+    translate: 0 0;
+  }
+  54%,
+  100% {
+    translate: 0 100%;
+  }
 }
 
-.peek-picture {
+/* ---------- Case study details ---------- */
+
+/* Posts laid like prints, a little overlapping, that are picked up on hover (Figma: SMF "Frame"
+   Content=0X, State=Default → Hover, Smart Animate, ease-out, 0.3s). A print shows the square middle of
+   its 4:5 post; picked up, it grows upwards to the whole post from its bottom edge, and its shadow moves
+   from a flat diagonal to underneath. Touch screens can't hover, so they show the whole post. */
+/* The shadow sits on the list item, so the reveal's own transition on .pick stays untouched. */
+.pick-print {
+  filter: drop-shadow(1px 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(4px 4px 4px rgb(0 0 0 / 0.08));
+}
+
+.pick {
+  position: relative;
+  aspect-ratio: 4 / 5;
+}
+
+.pick-picture {
   position: absolute;
   inset: 0;
 }
 
+.pick-picture img {
+  transition: translate 300ms cubic-bezier(0, 0, 0.58, 1);
+}
+
 @media (hover: hover) {
-  .peek {
+  .pick {
     aspect-ratio: 1;
   }
 
-  .peek-picture {
-    inset: -12.5% 0;
-    clip-path: inset(10% 0);
+  .pick-print {
+    transition: filter 300ms cubic-bezier(0, 0, 0.58, 1);
+  }
+
+  /* The whole 4:5 post, standing on the print's bottom edge; only the square at the bottom shows. */
+  .pick-picture {
+    inset: auto 0 0;
+    height: 125%;
+    clip-path: inset(20% 0 0);
     transition: clip-path 300ms cubic-bezier(0, 0, 0.58, 1);
   }
 
-  .peek:hover .peek-picture {
+  /* Shifted down a tenth, so the square shows the middle of the post. */
+  .pick-picture img {
+    translate: 0 10%;
+  }
+
+  .pick-print:hover {
+    filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.1)) drop-shadow(0 16px 10px rgb(0 0 0 / 0.08));
+  }
+
+  .pick-print:hover .pick-picture {
     clip-path: inset(0);
+  }
+
+  .pick-print:hover .pick-picture img {
+    translate: 0 0;
   }
 }
 

@@ -322,6 +322,8 @@ export const mcm: CaseStudy = {
         body: "Pins, tote bags, T-shirts and business cards carry the mark and the pattern in the market’s orange and yellow.",
       },
       picture: { src: merch, alt: "Merchandise: a patterned tote bag, business cards, two pins with the mark and an orange T-shirt" },
+      // Laid out close to its edges: shown whole, without the parallax trim.
+      whole: true,
     },
     {
       kind: "full",

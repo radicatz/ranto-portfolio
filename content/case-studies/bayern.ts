@@ -2,7 +2,6 @@ import type { CaseStudy, Theme } from "./types";
 
 import logo from "@/assets/images/work/bayern/logo.svg";
 import jerseyBack from "@/assets/images/work/bayern/jersey-back.jpg";
-import animationPoster from "@/assets/images/work/bayern/logo-animation.jpg";
 import partB from "@/assets/images/work/bayern/part-b.svg";
 import partM from "@/assets/images/work/bayern/part-m.svg";
 import partEagle from "@/assets/images/work/bayern/part-eagle.svg";
@@ -81,19 +80,34 @@ export const bayern: CaseStudy = {
       picture: { src: jerseyBack, alt: "Back of a red Bayern shirt with BAYERN MUNCHEN lettered across the shoulders" },
     },
     {
-      kind: "film",
-      // Light grey, so the clip's white background reads as a panel.
-      theme: light,
+      kind: "construction",
+      theme: white,
       heading: {
         eyebrow: "Logo animation",
         title: "Drawn on the diamond grid",
         body: "The mark is constructed on the grid of the Bavarian diamond pattern, then fills in red.",
       },
-      clip: {
-        src: "/videos/bayern-logo-animation.mp4",
-        poster: animationPoster,
-        alt: "Animation: the logo’s outline is drawn over a grid of diamonds, then fills in solid red",
+      label: "Animation: a grid of diamonds and two guide circles are drawn, the logo’s outline is traced on them in red, then it fills in solid red as the grid wipes away",
+      // Rebuilt in SVG from the After Effects render, in the units of logo.svg (360 × 360). Every straight
+      // edge of the mark lies on one of two families of lines 35 units apart (at 99° and 47°); the guide
+      // circles are the mark's outer and inner radius, and the axes are the edges of its crossbar.
+      mark: {
+        d: "m258.14 21.6-19.32 122.02a2.6 2.6 0 0 1-1.78 2.05l-31.72 9.7a2.56 2.56 0 0 1-3.28-2.85L225.27 5.8a179 179 0 0 0-63.3-4.93 2.56 2.56 0 0 0-1.62 4.3l21.94 23.53a10.2 10.2 0 0 1 2.56 8.6L168.3 141.83 96.1 64.42a10.3 10.3 0 0 1-2.56-8.59l5.03-31.79a2.56 2.56 0 0 0-3.75-2.65 179 179 0 0 0-49.75 39.45l101.3 108.63a2.57 2.57 0 0 1-1.12 4.2l-31.73 9.7a2.6 2.6 0 0 1-2.62-.7L26.67 92.33a2.56 2.56 0 0 0-4.12.5A179.4 179.4 0 0 0 7.94 232.55a179.5 179.5 0 0 0 93.4 109.21l4.25-26.9a10.3 10.3 0 0 0-4.73-10.32 147 147 0 0 1-62.03-81.46 147 147 0 0 1-4.78-65.54 2.56 2.56 0 0 1 4.41-1.28l59.8 64.04a2.6 2.6 0 0 0 2.56.7l57.74-17.65-23.87 150.76c32.19 8.41 66.09 7.68 97.9-2.1a179 179 0 0 0 82.32-53L210.78 187.4l57.76-17.67a2.6 2.6 0 0 0 1.78-2.04l13.71-86.6a2.56 2.56 0 0 1 4.42-1.28 147 147 0 0 1 32.7 57.02 147 147 0 0 1-5.86 102.22 10.2 10.2 0 0 0 1.84 11.2l18.56 19.9a179.4 179.4 0 0 0 16.36-142.77A179.4 179.4 0 0 0 261.77 19.7a2.56 2.56 0 0 0-3.63 1.9m9.1 277.56a147 147 0 0 1-44.07 22.03 147 147 0 0 1-48.86 6.4l17.34-109.45z",
+        size: 360,
+        color: RED,
       },
+      grid: {
+        spacing: 35,
+        families: [
+          { angle: 98.99, offset: 13.4 },
+          { angle: 47.0, offset: 26.35 },
+        ],
+      },
+      circles: [180, 147],
+      axes: [
+        [148, 172.9, 454, 79.3],
+        [100, 221.1, 463, 110],
+      ],
     },
     {
       kind: "parts",

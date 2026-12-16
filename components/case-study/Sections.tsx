@@ -2,7 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import halftone from "@/assets/images/textures/halftone.png";
 import { Reveal } from "@/components/motion/Reveal";
-import type { CaseStudy, Decor, Heading, Picture, Profile, Section, Theme, Tile } from "@/content/case-studies/types";
+import type { CaseStudy, Decor, Heading, Picture, Section, Theme, Tile } from "@/content/case-studies/types";
 import { Accounts } from "./Accounts";
 import { AutoplayVideo } from "./AutoplayVideo";
 import { Carousel } from "./Carousel";
@@ -12,6 +12,8 @@ import { Palette } from "./Palette";
 import { ScrollWindow } from "./ScrollWindow";
 import { Slideshow } from "./Slideshow";
 import { Strip } from "./Strip";
+import { Construction } from "./Construction";
+import { StoryStage } from "./StoryStage";
 import { Zones } from "./Zones";
 
 // Layouts for each section kind in content/case-studies/types.ts. Every picture and text block
@@ -50,7 +52,7 @@ function SectionView({ section, number }: { section: Section; number: number }) 
               <SectionHeading heading={section.heading} number={number} />
             </Band>
           )}
-          <FullBleed picture={section.picture} bg={section.theme?.bg} />
+          <FullBleed picture={section.picture} bg={section.theme?.bg} whole={section.whole} />
         </>
       );
     case "logos":
@@ -117,9 +119,10 @@ function SectionView({ section, number }: { section: Section; number: number }) 
     case "staggered":
       return (
         <Band theme={section.theme} className="py-24 md:py-36">
-          <Decorations decor={section.decor} />
           <SectionHeading heading={section.heading} number={number} />
           <div className="relative mx-auto mt-16 grid max-w-[1440px] grid-cols-1 gap-6 px-6 sm:grid-cols-2 md:mt-24 md:gap-16 md:px-16">
+            {/* Placed against the pictures, as in the Figma collage (which has no heading above it). */}
+            <Decorations decor={section.decor} />
             <div className="space-y-6 md:space-y-16">
               {section.left.map((p, i) => (
                 <Shot key={i} picture={p} delay={i === 0 ? 0 : STAGGER} shadow />
@@ -220,15 +223,7 @@ function SectionView({ section, number }: { section: Section; number: number }) 
           <Decorations decor={section.decor} />
           <SectionHeading heading={section.heading} number={number} />
           {section.phone ? (
-            // grid-cols-1 (a column that may shrink) and min-w-0 keep the marquee's long strip from widening the column.
-            <div className="relative mx-auto mt-16 grid max-w-[1440px] grid-cols-1 items-center gap-12 md:mt-24 md:grid-cols-12 md:gap-8 md:pl-16">
-              <Reveal variant="drop" className="mx-auto w-[68vw] max-w-[320px] md:col-span-4 md:w-full">
-                <Phone frame={section.phone.frame} profile={section.phone.profile} stories={section.sets[0]} />
-              </Reveal>
-              <div className="min-w-0 md:col-span-8">
-                <Marquee items={section.sets.flat()} />
-              </div>
-            </div>
+            <StoryStage frame={section.phone.frame} profile={section.phone.profile} stories={section.sets.flat()} />
           ) : (
             <div className="relative mx-auto mt-16 flex max-w-[1180px] snap-x snap-mandatory gap-5 overflow-x-auto px-6 pt-2 pb-8 [scrollbar-width:none] sm:grid sm:grid-cols-3 sm:overflow-visible md:mt-24 md:gap-10 md:px-16 [&::-webkit-scrollbar]:hidden">
               {section.sets.map((set, i) => (
@@ -266,13 +261,14 @@ function SectionView({ section, number }: { section: Section; number: number }) 
         <Band theme={section.theme} className="py-24 md:py-36">
           <Decorations decor={section.decor} />
           <SectionHeading heading={section.heading} number={number} />
-          <ul className="relative mx-auto mt-16 grid max-w-[1180px] grid-cols-2 gap-x-4 gap-y-8 px-6 sm:grid-cols-3 md:mt-24 md:gap-x-10 md:gap-y-14 md:px-16">
+          {/* Figma "Empower Her - IGF": rows of three 360 px prints overlapping by ~9 px (an auto layout
+              with a negative gap), tilted ±1° in turn. The negative side margins make the overlap. */}
+          <ul className="relative mx-auto mt-16 grid max-w-[1208px] grid-cols-2 gap-y-6 px-6 sm:grid-cols-3 md:mt-24 md:gap-y-8 md:px-16">
             {section.posts.map((p, i) => (
-              // Alternate tilts like the Figma frames, so the grid reads as prints laid out by hand.
-              <li key={i} className="relative hover:z-10" style={{ rotate: `${(Math.floor(i / 3) + i) % 2 ? 1 : -1}deg` }}>
-                <Reveal delay={(i % 3) * STAGGER} className="peek">
-                  <div className="peek-picture">
-                    <Image src={p.src} alt={p.alt} fill sizes="(min-width: 640px) 30vw, 50vw" placeholder="blur" className="object-cover" />
+              <li key={i} className="pick-print relative -mx-[1.25%] hover:z-10" style={{ rotate: `${((i % 3) + Math.floor(i / 3)) % 2 ? 1 : -1}deg` }}>
+                <Reveal delay={(i % 3) * STAGGER} className="pick">
+                  <div className="pick-picture">
+                    <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1208px) 360px, (min-width: 640px) 30vw, 50vw" placeholder="blur" className="object-cover" />
                   </div>
                 </Reveal>
               </li>
@@ -519,6 +515,16 @@ function SectionView({ section, number }: { section: Section; number: number }) 
         </Band>
       );
     }
+    case "construction":
+      return (
+        <Band theme={section.theme} className="pt-24 md:pt-36">
+          <SectionHeading heading={section.heading} number={number} />
+          {/* Edge to edge: the grid runs the full width of the screen, as in the original 16:9 render. */}
+          <Reveal variant="fade" className="mt-8 md:mt-12">
+            <Construction section={section} />
+          </Reveal>
+        </Band>
+      );
     case "emblem": {
       const [left, right] = section.sides;
       return (
@@ -804,7 +810,8 @@ function Band({
   children: ReactNode;
 }) {
   return (
-    <section className={`relative overflow-hidden ${className}`} style={{ backgroundColor: theme.bg, color: theme.text }}>
+    // isolate: decorations placed behind the content (-z-10) still sit above the band's colour.
+    <section className={`relative isolate overflow-hidden ${className}`} style={{ backgroundColor: theme.bg, color: theme.text }}>
       {theme.texture && (
         <div
           aria-hidden
@@ -934,12 +941,12 @@ const PILE = [
   { left: 18, top: 62, width: 58, rotate: -2 },
 ];
 
-function FullBleed({ picture, bg }: { picture: Picture; bg?: string }) {
+function FullBleed({ picture, bg, whole }: { picture: Picture; bg?: string; whole?: boolean }) {
   const { width, height } = picture.src;
   return (
     <section className="relative overflow-hidden" style={{ aspectRatio: `${width} / ${height}`, backgroundColor: bg }}>
       <Reveal variant="image" className="absolute inset-0 overflow-hidden">
-        <div className="parallax absolute inset-x-0 -inset-y-[8%]">
+        <div className={whole ? "absolute inset-0" : "parallax absolute inset-x-0 -inset-y-[8%]"}>
           <Image src={picture.src} alt={picture.alt} fill sizes="100vw" placeholder="blur" className="object-cover" />
         </div>
       </Reveal>
@@ -967,40 +974,6 @@ function Ribbon({ src }: { src: StaticImageData }) {
           backgroundRepeat: "repeat-y",
         }}
       />
-    </div>
-  );
-}
-
-/** A phone with stories playing on it (Figma: "IG Stories/User default" on "iPhone 13 Max - Gold Finish"). */
-function Phone({ frame, profile, stories }: { frame: Picture; profile: Profile; stories: Picture[] }) {
-  return (
-    <div className="@container relative aspect-[541/1086]">
-      {/* The screen, measured from the transparent area of the frame picture. */}
-      <div
-        className="absolute flex flex-col overflow-hidden rounded-[13%/6%] bg-black text-white"
-        style={{ left: "7.02%", top: "2.49%", width: "85.77%", height: "92.54%" }}
-      >
-        <div className="flex h-[5.6%] shrink-0 items-center px-[9%] text-[3.6cqw] font-semibold">9:41</div>
-        <Slideshow story frames={stories} interval={STORY_MS} sizes="300px" className="aspect-[9/16] w-full shrink-0 rounded-[3cqw]">
-          <div className="flex items-center gap-[2.5cqw] px-[3.5cqw] pt-[5cqw] text-[3.4cqw]">
-            <span className="grid size-[8cqw] place-items-center rounded-full bg-white">
-              <Image src={profile.avatar.src} alt="" className="h-[55%] w-auto" />
-            </span>
-            <span className="font-semibold">{profile.handle}</span>
-            <span className="text-white/70">10h</span>
-          </div>
-        </Slideshow>
-        <div aria-hidden className="flex flex-1 items-center gap-[3.5cqw] px-[3.5cqw]">
-          <span className="flex-1 rounded-full border border-white/50 px-[4cqw] py-[2.2cqw] text-[3.2cqw]">Send message</span>
-          <svg viewBox="0 0 24 24" className="size-[6cqw]" fill="none" stroke="currentColor" strokeWidth="1.8">
-            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" strokeLinejoin="round" />
-          </svg>
-          <svg viewBox="0 0 24 24" className="size-[6cqw]" fill="none" stroke="currentColor" strokeWidth="1.8">
-            <path d="M21 3 3 10.5l7 2.5m11-10-8 18-3-8m11-10L10 13" strokeLinejoin="round" />
-          </svg>
-        </div>
-      </div>
-      <Image src={frame.src} alt={frame.alt} fill sizes="320px" className="pointer-events-none select-none" />
     </div>
   );
 }
@@ -1054,7 +1027,9 @@ function Decorations({ decor }: { decor?: Decor[] }) {
   if (!decor) return null;
   return (
     <>
-      {decor.map((d, i) => (
+      {decor.map((d, i) => {
+        if (d.offset || d.at) return <PlacedDecor key={i} d={d} />;
+        return (
         <Reveal
           key={i}
           variant="fade"
@@ -1073,7 +1048,54 @@ function Decorations({ decor }: { decor?: Decor[] }) {
             />
           </div>
         </Reveal>
-      ))}
+        );
+      })}
     </>
+  );
+}
+
+/**
+ * A whole decoration placed by its centre, as in the Figma frame, with the section cutting off what
+ * falls outside. A one-colour SVG can be repainted (`color`) by using it as a mask.
+ */
+function PlacedDecor({ d }: { d: Decor }) {
+  const [vertical, horizontal] = d.corner.split("-") as ["top" | "bottom", "left" | "right"];
+  const [ox, oy] = d.offset ?? [0, 0];
+  // Anchor the box at the corner, then move its centre onto the corner and `offset` widths inwards.
+  const anchor: CSSProperties = d.at
+    ? { left: d.at.x, top: d.at.y }
+    : { [vertical]: 0, [horizontal]: 0 };
+  const shift = d.at
+    ? "-50% -50%"
+    : `${(horizontal === "right" ? 1 : -1) * (50 - ox * 100)}% ${(vertical === "bottom" ? 1 : -1) * (50 - oy * 100)}%`;
+  const art = d.color ? (
+    <div
+      className="aspect-square w-full"
+      style={{
+        backgroundColor: d.color,
+        maskImage: `url(${d.src.src})`,
+        maskSize: "100% 100%",
+        WebkitMaskImage: `url(${d.src.src})`,
+        WebkitMaskSize: "100% 100%",
+      }}
+    />
+  ) : (
+    <Image src={d.src} alt="" unoptimized className="h-auto w-full" />
+  );
+  return (
+    <Reveal
+      variant="fade"
+      delay={300}
+      aria-hidden
+      // Behind the content, as in Figma, so it never covers text or pictures.
+      className="pointer-events-none absolute -z-10 w-[45vw] md:w-[29.7vw]"
+      style={{ ...anchor, maxWidth: d.size ?? 428 }}
+    >
+      <div style={{ translate: shift, rotate: `${d.rotate ?? 0}deg` }}>
+        <div className={d.spin ? "motion-safe:animate-turn" : "motion-safe:animate-float"} style={d.spin ? undefined : { animationDuration: "9s" }}>
+          {art}
+        </div>
+      </div>
+    </Reveal>
   );
 }

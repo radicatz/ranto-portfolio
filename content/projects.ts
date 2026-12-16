@@ -82,7 +82,7 @@ export const projects: Project[] = [
     name: "Bayern Munchen",
     sector: "Rebranding concept",
     tags: ["Logo", "Visual Identity", "Social Media"],
-    // Last frame of the logo animation GIF; the animation is in public/videos/bayern-logo-animation.mp4
+    // Last frame of the logo animation GIF; the case study draws the animation live in SVG.
     cover: bayernMunchen,
     tint: "#dc052d",
     hover: { src: bayernMunchenHover, opacity: 0.2 },

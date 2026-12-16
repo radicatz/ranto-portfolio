@@ -38,6 +38,17 @@ export type Decor = {
   size?: number;
   /** Sit just inside the corner instead of hanging off the edge (for doodles). */
   inset?: boolean;
+  /**
+   * Place the whole piece by its centre, as in Figma, and let the section cut what falls outside:
+   * this far in from `corner`, in fractions of its own width (x, y). [0, 0] centres it on the corner.
+   */
+  offset?: [number, number];
+  /** Or centre it at this point of the section (CSS lengths), e.g. behind the closing phones. */
+  at?: { x: string; y: string };
+  /** Paint a one-colour SVG in this colour (it is used as a mask). */
+  color?: string;
+  /** Turn very slowly instead of drifting. */
+  spin?: boolean;
 };
 
 /** A brand with its logo and one line about it. */
@@ -104,8 +115,11 @@ export type Section =
     }
   /** One sentence set large, e.g. the result of the work. */
   | { kind: "statement"; eyebrow: string; text: string; theme: Theme; decor?: Decor[] }
-  /** One picture, edge to edge, with a gentle parallax drift. The heading, if any, sits above it. */
-  | { kind: "full"; picture: Picture; heading?: Heading; theme?: Theme }
+  /**
+   * One picture, edge to edge, with a gentle parallax drift. The heading, if any, sits above it.
+   * The drift trims the edges a little; `whole` shows the picture uncut and still (for mockups laid out close to their edges).
+   */
+  | { kind: "full"; picture: Picture; heading?: Heading; theme?: Theme; whole?: boolean }
   /** Logos side by side on a plain background. */
   | { kind: "logos"; heading: Heading; theme: Theme; logos: Picture[] }
   /** Two columns, the right one starting lower, like the Figma collages. */
@@ -132,6 +146,24 @@ export type Section =
   | { kind: "devices"; heading: Heading; theme: Theme; screens: { label: string; picture: Picture; url: string }[] }
   /** One wide looping clip under the heading, e.g. a logo being constructed. `crop` (width / height) trims empty edges. */
   | { kind: "film"; heading: Heading; theme: Theme; clip: Clip & { src: string }; crop?: number }
+  /**
+   * A logo constructed live in SVG, sharp at any size and as wide as the screen: the grid, guide circles
+   * and axes draw in, the outline follows, the mark fills and the guides wipe away. Units are the mark's own.
+   */
+  | {
+      kind: "construction";
+      heading: Heading;
+      theme: Theme;
+      /** What the drawing shows, for screen readers. */
+      label: string;
+      mark: { d: string; size: number; color: string };
+      /** Families of parallel lines: each line's direction in degrees, and one line's distance from the origin. */
+      grid: { spacing: number; families: { angle: number; offset: number }[] };
+      /** Radii of guide circles around the mark's centre. */
+      circles: number[];
+      /** Guide lines, as x1, y1, x2, y2. */
+      axes: [number, number, number, number][];
+    }
   /** The logo animation in a circle, between two versions of the wordmark. */
   | { kind: "emblem"; heading: Heading; theme: Theme; clip: Clip & { src: string }; sides: [Picture, Picture] }
   /** The parts of a logo, each with what it stands for. */
