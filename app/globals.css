@@ -146,6 +146,27 @@ html {
   }
 }
 
+/* A strip wider than its window glides to its far end and back (components/case-study/Strip.tsx;
+   Figma: Bayern "Scroll" Start ↔ End, Smart Animate, ease-out, 3s, a short hold at each end).
+   The window is a size container, so 100cqw is its width. */
+@keyframes glide {
+  0%,
+  6% {
+    translate: 0 0;
+  }
+  94%,
+  100% {
+    translate: calc(-100% + 100cqw) 0;
+  }
+}
+
+/* A logo that grows out of a dot (Figma: Bayern head, Logo 32 → 340 px, Smart Animate, ease-out, 0.8s). */
+@keyframes grow-from-dot {
+  from {
+    scale: 0.094;
+  }
+}
+
 /* ---------- Case study details ---------- */
 
 /* Posts cropped square that open to their full 4:5 on hover (Figma: Content=0X, State=Default → Hover,

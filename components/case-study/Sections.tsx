@@ -11,6 +11,7 @@ import { Gallery } from "./Gallery";
 import { Palette } from "./Palette";
 import { ScrollWindow } from "./ScrollWindow";
 import { Slideshow } from "./Slideshow";
+import { Strip } from "./Strip";
 import { Zones } from "./Zones";
 
 // Layouts for each section kind in content/case-studies/types.ts. Every picture and text block
@@ -648,6 +649,15 @@ function SectionView({ section, number }: { section: Section; number: number }) 
           </Reveal>
         </Band>
       );
+    case "strip":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <SectionHeading heading={section.heading} number={number} />
+          <Reveal variant="fade" delay={STAGGER} className="mt-16 pb-16 md:mt-24">
+            <Strip pictures={section.pictures} duration={section.duration} label={section.heading.eyebrow.toLowerCase()} />
+          </Reveal>
+        </Band>
+      );
     case "statement":
       return (
         <Band theme={section.theme} className="py-28 md:py-44">
@@ -668,6 +678,18 @@ function SectionView({ section, number }: { section: Section; number: number }) 
 // ---------- Cover, intro and outro ----------
 
 export function CaseStudyCover({ picture }: { picture: CaseStudy["cover"] }) {
+  if ("mark" in picture)
+    return (
+      <section className="relative flex h-[70svh] items-center justify-center overflow-hidden md:h-svh" style={{ backgroundColor: picture.bg }}>
+        <Image
+          src={picture.mark.src}
+          alt={picture.mark.alt}
+          preload
+          fetchPriority="high"
+          className="h-auto w-[52vw] max-w-[340px] motion-safe:animate-[grow-from-dot_800ms_cubic-bezier(0,0,0.58,1)_200ms_both] md:w-[24vw]"
+        />
+      </section>
+    );
   return (
     <section className="relative h-[70svh] overflow-hidden bg-ink md:h-svh">
       <Reveal variant="image" className="absolute inset-0 overflow-hidden">

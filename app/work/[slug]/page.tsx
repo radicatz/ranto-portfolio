@@ -94,20 +94,6 @@ async function ProjectContent({ params }: { params: PageProps<"/work/[slug]">["p
         </div>
       </section>
 
-      {project.slug === "bayern-munchen" && (
-        <section className="mx-auto max-w-[1440px] px-6 pb-20 md:px-16">
-          <h2 className="mb-6 font-instrument text-4xl italic text-orange md:text-6xl">Logo animation</h2>
-          <video
-            src="/videos/bayern-logo-animation.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="aspect-video w-full rounded-2xl bg-white"
-          />
-        </section>
-      )}
-
       <NextProject name={next.name} slug={next.slug} />
     </>
   );

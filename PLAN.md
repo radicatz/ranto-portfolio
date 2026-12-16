@@ -140,7 +140,7 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
   - [x] Enine → `assets/images/work/enine/` (90 files, ~9.6 MB): identity posters, 16 story highlights, the three social accounts (mockups and full-page captures), collaterals, 17 photos, reel covers, 7 collaboration sets, website mockups and the logo (SVG)
   - [x] Medan Central Market → `assets/images/work/mcm/` (82 files, ~2.6 MB): cover, logo, wordmarks, logo variations, the three letter meanings, 27 motif photos with their 27 icons (SVG), 6 pattern frames (SVG), merchandise, billboard, posters and the 4 wall murals; logo construction and logo animation GIFs → `public/videos/mcm/` (MP4, 0.6 MB and 0.2 MB)
   - [x] Chateau → `assets/images/work/chateau/` (20 files, ~2.5 MB): cover, logo and 4 variations (SVG), 3 interior renders, heavy and soft patterns, 2 food photos, signage screen, aprons, menu, bags, food wrap and placemat
-  - [ ] Bayern Munchen
+  - [x] Bayern Munchen → `assets/images/work/bayern/` (40 files, ~4.6 MB): logo, the three logo parts, the Mia san mia lettering and diamond pattern (SVG), jersey, 6 logo variations, type specimen, before and after, old lettering, 7 stories, 4 feed posts, bus, 4 apparel shots, 2 merchandise collages, stadium, posters, tickets and merch set; the existing logo animation MP4 got a poster frame
 - [x] Export the six circle hover photos (`279:3600`) to `assets/images/hover/`
 - [ ] Export the Streamline Home / Back to Top icons (simple stand-ins in `components/FloatingNav.tsx` for now)
 - [ ] Compress Motion and Videography clips to MP4 (target under ~10 MB each). Put longer videos on YouTube or Vimeo (free) and embed them.
@@ -163,6 +163,7 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
   - [x] Added for Enine: `board` (tiles of any width: picture, cycling frames, scrollable page, or cut-out, with a row of round highlights), `accounts` (social account tabs with a phone mockup and a scrollable page), `gallery` (album tabs, large viewer, thumbnails), `reels` (video covers that open the video), `people` (cycling photo sets with names), `devices` (website mockups that open the Figma prototype)
   - [x] Pictures the Figma file links (social accounts, reels, website prototypes) open their link in a new tab
   - [x] Added for Medan Central Market: `film` (one wide looping clip), `emblem` (the logo animation in a circle between two wordmarks), `parts` (what each part of a logo means), `palette` (main colours and tint families; click to copy a hex code), `motifs` (traditional motifs above the icons drawn from them; icons take a brand colour on hover), `flipbook` (frames that cut on a timer, with pause), `zones` (zone tabs with their colours that tour on their own); `logos` lays out more than three logos as a grid
+  - [x] Added for Bayern Munchen: `strip` (a row of stories gliding to its end and back; holds on hover, pause button, a plain scrolling row for reduced motion) and a logo cover (the mark grows out of a dot on a colour field)
 - [x] Scroll reveal animations on every picture and text block (`components/motion/Reveal.tsx`); off for reduced motion
   - [x] Fixed: a block that was already above the screen (after a reload, a jump or a fast scroll) never appeared, and the videos inside it never started. Chrome's IntersectionObserver ignores elements hidden by their own clip-path, so reveals now measure their position directly.
 - [x] Section copy written for each case study section (drafts to check)
@@ -172,7 +173,7 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
   - [x] Enine (`content/case-studies/enine.ts`)
   - [x] Medan Central Market (`content/case-studies/mcm.ts`)
   - [x] Chateau (`content/case-studies/chateau.ts`)
-  - [ ] Bayern Munchen
+  - [x] Bayern Munchen (`content/case-studies/bayern.ts`)
 - [x] Next project link at the bottom of each case study
 
 **Breakpoints:** phone 375px · tablet 768px · desktop 1440px
@@ -221,7 +222,7 @@ d:\Ranto\Portfolio
 └── PLAN.md
 ```
 
-Current state: Direction A is the home page (`app/page.tsx`). `app/work/[slug]/page.tsx` renders the full case study when one exists in `content/case-studies/` (SMF, Enine, Medan Central Market, Vienna and Chateau so far) and the cover and basics otherwise.
+Current state: Direction A is the home page (`app/page.tsx`). `app/work/[slug]/page.tsx` renders the full case study when one exists in `content/case-studies/` (all six: SMF, Enine, Medan Central Market, Vienna, Chateau and Bayern Munchen) and the cover and basics otherwise.
 
 Each case study is a list of section blocks in `content/case-studies/<slug>.ts`, registered in `content/case-studies/index.ts`, so adding a project means adding one content file and its images. No new page code is needed.
 
@@ -241,6 +242,7 @@ Each case study is a list of section blocks in `content/case-studies/<slug>.ts`,
 - [ ] Review the Enine case study and its copy, including the reel titles and the "2,000+ followers in two months" result taken from the CV (Phase 4)
 - [ ] Review the Medan Central Market case study and its copy: the letter meanings (M, C, Central), the zone each colour family belongs to (read from the wall murals), the billboard line, and the alt text for the 27 motif photos (Phase 4)
 - [ ] Review the Chateau case study and its copy. Figma names two colours "Ivory Chiffon"; the second (#141A26) is called "Midnight" on the site for now. The two food photos come from Pexels and Unsplash, so the copy calls them photography direction, not shoots (Phase 4)
+- [ ] Review the Bayern Munchen case study and its copy. It is an unofficial concept for a real club, and the page says so ("Self-initiated concept", "not commissioned"). It shows the club's current crest in the before/after, and real players' photos in the stories and posts, as in the Figma file; decide whether that's fine to publish (Phase 4)
 - [ ] Add ranto-design.vercel.app in Vercel (Phase 0)
 - [ ] Source files for the two large Vienna motion GIFs, or a Figma token (Phase 3)
 - [x] Pick a design direction (Phase 2)

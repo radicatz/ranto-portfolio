@@ -143,11 +143,16 @@ export type Section =
   /** Edge-to-edge frames that cut from one to the next on a timer (Figma: After delay → Change to, instant). */
   | { kind: "flipbook"; heading?: Heading; theme?: Theme; frames: Picture[]; interval: number }
   /** A place's zones in tabs, each with its own colour; it moves through them on its own until one is picked. */
-  | { kind: "zones"; heading: Heading; theme: Theme; zones: Zone[]; interval: number };
+  | { kind: "zones"; heading: Heading; theme: Theme; zones: Zone[]; interval: number }
+  /** A row of pictures wider than the screen, gliding to its far end and back. `duration` is one way, in ms. */
+  | { kind: "strip"; heading: Heading; theme: Theme; pictures: Picture[]; duration: number };
 
 export type CaseStudy = {
-  /** Full-screen picture at the top of the page. `position` is a CSS object-position for narrow screens' crop. */
-  cover: Picture & { position?: string };
+  /**
+   * Full-screen picture at the top of the page. `position` is a CSS object-position for narrow screens' crop.
+   * Or a logo on a colour field (`mark` + `bg`), which grows out of a dot as the page opens.
+   */
+  cover: (Picture & { position?: string }) | { mark: Picture; bg: string };
   intro: {
     lead: string[];
     facts: { label: string; value: string }[];
