@@ -169,6 +169,7 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
   - [x] SMF stories: the phone plays whichever story has just left the strip, 5 s each; hovering the phone or the strip holds both, and tapping the phone skips the strip ahead too (`components/case-study/StoryStage.tsx`)
   - [x] SMF feed posts overlap and tilt like prints; hovering one picks it up (it rises to 4:5 over the row above, with a deeper shadow)
   - [x] Decorations can be placed at a corner offset or a point, recoloured, and turned slowly (Vienna sun)
+  - [x] `clips` is a slideshow (`components/case-study/ClipShow.tsx`): one clip at a time with a list of titles beside it; each clip plays through (short ones twice), then the next fades in
 - [x] Scroll reveal animations on every picture and text block (`components/motion/Reveal.tsx`); off for reduced motion
   - [x] Fixed: a block that was already above the screen (after a reload, a jump or a fast scroll) never appeared, and the videos inside it never started. Chrome's IntersectionObserver ignores elements hidden by their own clip-path, so reveals now measure their position directly.
 - [x] Section copy written for each case study section (drafts to check)

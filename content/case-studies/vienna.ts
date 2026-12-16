@@ -104,7 +104,7 @@ export const vienna: CaseStudy = {
         body: "Posts pair everyday moments with the arch and the sun pattern, mixing lifestyle photography, the masterplan and short reads on green living, so the feed feels open, green and warm.",
       },
       // Figma: behind the first post on the right, peeking out above it and to the right.
-      decor: [{ src: sun, color: ORANGE, corner: "top-right", offset: [0.32, 0.18] }],
+      decor: [{ src: sun, color: ORANGE, corner: "top-right", offset: [0.32, 0.18], spin: true }],
       left: [
         { src: aerial, alt: "Aerial render of the Vienna masterplan surrounded by forest" },
         { src: environment, alt: "Instagram post “Efek Lingkungan Terhadap Kehidupan Manusia” with a man reading inside an arch frame" },
@@ -168,12 +168,37 @@ export const vienna: CaseStudy = {
       // Figma centres it on the frame's top-left corner; here that corner holds the heading, so it sits
       // on the bottom-left one instead.
       decor: [{ src: sun, color: LEMON, corner: "bottom-left", offset: [0, 0], rotate: 31, spin: true }],
+      // Shown one at a time as a slideshow, so each clip gets its own moment.
       clips: [
-        { src: "/videos/vienna/motion-1.mp4", poster: motion1, alt: "Brand film: forest, mist and water footage ending on the Vienna logo" },
+        {
+          src: "/videos/vienna/motion-1.mp4",
+          poster: motion1,
+          alt: "Brand film: forest, mist and water footage ending on the Vienna logo",
+          title: "Brand film",
+          note: "Forest, mist and water, then the logo grows into place.",
+        },
         // Built from Ranto's frame sequence (Vienna/PNG/Gif); replaces the bubbles loop, whose source isn't available.
-        { src: "/videos/vienna/motion-2.mp4", poster: motion2, alt: "A boy in a red cape and boxing gloves throws a punch as his shadow moves on the wall, with the line “Live by the Dream”" },
-        { src: "/videos/vienna/motion-3.mp4", poster: motion3, alt: "Orange sun pattern turning around the Vienna emblem, which settles into the logo" },
-        { src: "/videos/vienna/motion-4.mp4", poster: motion4, alt: "Cinemagraph of steam rising from a coffee cup, with the line “an Inspiring Morning”" },
+        {
+          src: "/videos/vienna/motion-2.mp4",
+          poster: motion2,
+          alt: "A boy in a red cape and boxing gloves throws a punch as his shadow moves on the wall, with the line “Live by the Dream”",
+          title: "Live by the Dream",
+          note: "A boy in a red cape throws a punch while his shadow fights on the wall.",
+        },
+        {
+          src: "/videos/vienna/motion-3.mp4",
+          poster: motion3,
+          alt: "Orange sun pattern turning around the Vienna emblem, which settles into the logo",
+          title: "The sun emblem",
+          note: "The sun pattern spins up around the emblem and settles into the logo.",
+        },
+        {
+          src: "/videos/vienna/motion-4.mp4",
+          poster: motion4,
+          alt: "Cinemagraph of steam rising from a coffee cup, with the line “an Inspiring Morning”",
+          title: "An Inspiring Morning",
+          note: "A cinemagraph: steam rising from the morning coffee.",
+        },
       ],
     },
     {

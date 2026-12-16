@@ -9,8 +9,9 @@ export type Picture = { src: StaticImageData; alt: string };
 /**
  * A looping clip converted from a GIF in Figma: MP4 in public/videos, poster frame in assets.
  * Without `src` only the poster is shown (used until the source file is available).
+ * `title` and `note` name it in the list beside the clip slideshow.
  */
-export type Clip = { src?: string; poster: StaticImageData; alt: string };
+export type Clip = { src?: string; poster: StaticImageData; alt: string; title?: string; note?: string };
 
 /** Section colours. `text` is used for body copy, `accent` for titles and the eyebrow. */
 export type Theme = {
@@ -128,7 +129,7 @@ export type Section =
   | { kind: "carousel"; heading: Heading; theme: Theme; slides: Picture[] }
   /** Text on one side, one picture on the other (`reverse` puts the picture first). */
   | { kind: "spotlight"; heading: Heading; theme: Theme; picture: Picture; logo?: Picture; reverse?: boolean }
-  /** Grid of looping clips. */
+  /** Looping clips as a slideshow, one at a time, with a list naming them. */
   | { kind: "clips"; heading: Heading; theme: Theme; clips: Clip[]; decor?: Decor[] }
   /** A line from the campaign set large over a full-bleed picture. */
   | { kind: "quote"; quote: string; cite: string; picture: Picture }

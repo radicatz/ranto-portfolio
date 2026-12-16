@@ -6,6 +6,7 @@ import type { CaseStudy, Decor, Heading, Picture, Section, Theme, Tile } from "@
 import { Accounts } from "./Accounts";
 import { AutoplayVideo } from "./AutoplayVideo";
 import { Carousel } from "./Carousel";
+import { ClipShow } from "./ClipShow";
 import { Flipbook } from "./Flipbook";
 import { Gallery } from "./Gallery";
 import { Palette } from "./Palette";
@@ -186,17 +187,7 @@ function SectionView({ section, number }: { section: Section; number: number }) 
         <Band theme={section.theme} className="py-24 md:py-36">
           <Decorations decor={section.decor} />
           <SectionHeading heading={section.heading} number={number} />
-          <div className="relative mx-auto mt-16 grid max-w-[1072px] grid-cols-1 gap-6 px-6 sm:grid-cols-2 md:mt-24 md:gap-8 md:px-16">
-            {section.clips.map((clip, i) => (
-              <Reveal key={i} variant="image" delay={(i % 2) * STAGGER} className="relative aspect-square overflow-hidden">
-                {clip.src ? (
-                  <AutoplayVideo src={clip.src} poster={clip.poster.src} label={clip.alt} className="size-full object-cover" />
-                ) : (
-                  <Image src={clip.poster} alt={clip.alt} fill sizes="(min-width: 640px) 50vw, 100vw" placeholder="blur" className="object-cover" />
-                )}
-              </Reveal>
-            ))}
-          </div>
+          <ClipShow clips={section.clips} label={section.heading.title} />
         </Band>
       );
     case "quote":
