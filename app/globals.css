@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Colours from the Figma file */
+  --color-ink: #1c1c1c;
+  --color-orange: #f05a2d;
+  --color-orange-deep: #f05623;
+  --color-peach: #ffcc81;
+  --color-cream: #f4efe6;
+
+  --font-sans: var(--nf-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-instrument: var(--nf-instrument), Georgia, serif;
+  --font-fraunces: var(--nf-fraunces), Georgia, serif;
+  --font-bricolage: var(--nf-bricolage), ui-sans-serif, sans-serif;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee 28s linear infinite;
+  /* Figma: hero Frame Step=1 → Step=2, Smart Animate, ease-out, 0.8s, on load */
+  --animate-settle: settle 0.8s cubic-bezier(0, 0, 0.58, 1) both;
+
+  /* Starts from the offset given in --fx / --fy / --fr and settles at the element's own position. */
+  @keyframes settle {
+    from {
+      translate: var(--fx, 0) var(--fy, 0);
+      rotate: var(--fr, 0deg);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -12px;
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- Page transitions (see components/motion/PageTransition.tsx) ----------
+   Figma: clicking a project slides its page in from the top (ease-out, 0.3s) over the current page.
+   Going back home slides the project page up and away. */
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.vt-slide-in-top),
+::view-transition-group(.vt-slide-out-top) {
+  z-index: 2;
+}
+
+::view-transition-old(.vt-stay),
+::view-transition-new(.vt-stay) {
+  animation: none;
+}
+
+::view-transition-new(.vt-slide-in-top) {
+  animation: 300ms cubic-bezier(0, 0, 0.58, 1) both vt-from-top;
+}
+
+::view-transition-old(.vt-slide-out-top) {
+  animation: 300ms cubic-bezier(0.42, 0, 1, 1) both vt-to-top;
+}
+
+@keyframes vt-from-top {
+  from {
+    translate: 0 -100vh;
+  }
+}
+
+@keyframes vt-to-top {
+  to {
+    translate: 0 -100vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
