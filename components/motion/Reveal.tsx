@@ -9,8 +9,9 @@ import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode
 //   rise  – text and small items: fade in while moving up
 //   image – pictures and videos: wipe up from the bottom while the picture settles from a slight zoom
 //   fade  – opacity only
+//   drop  – prints dropped onto a table: fall in from slightly above, a touch larger
 
-type Variant = "rise" | "image" | "fade";
+type Variant = "rise" | "image" | "fade" | "drop";
 
 // One observer for the whole page instead of one per element.
 let observer: IntersectionObserver | null = null;

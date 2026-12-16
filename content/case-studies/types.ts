@@ -34,9 +34,46 @@ export type Decor = {
   corner: "top-right" | "bottom-left" | "top-left" | "bottom-right";
   /** Degrees, to point a cropped arc into the corner it sits in. */
   rotate?: number;
+  /** Largest width in px (default 428). */
+  size?: number;
+  /** Sit just inside the corner instead of hanging off the edge (for doodles). */
+  inset?: boolean;
 };
 
+/** A brand with its logo and one line about it. */
+export type Brand = { logo: Picture; name: string; text: string };
+
+/** An Instagram profile shown on a phone: the story header's name and picture. */
+export type Profile = { handle: string; avatar: Picture };
+
 export type Section =
+  /** Parent logo beside the brands it holds, with an optional pattern strip scrolling down the side. */
+  | { kind: "brands"; heading: Heading; theme: Theme; parent: Picture; brands: Brand[]; ribbon?: StaticImageData }
+  /**
+   * Instagram stories that play themselves, with progress bars; tap to skip ahead.
+   * With `phone`, the first set plays on a phone beside a strip of every story sliding past;
+   * without it, each set plays on its own card.
+   */
+  | { kind: "stories"; heading: Heading; theme: Theme; sets: Picture[][]; phone?: { frame: Picture; profile: Profile }; decor?: Decor[] }
+  /** Instagram grid; a square with several posts cross-fades through them. */
+  | { kind: "feed"; heading: Heading; theme: Theme; cells: Picture[][]; decor?: Decor[] }
+  /** 4:5 posts cropped square that open to full size on hover, slightly tilted like prints. */
+  | { kind: "posts"; heading: Heading; theme: Theme; posts: Picture[]; decor?: Decor[] }
+  /** Up to five photos as a pile of prints, beside the brand logo and text. */
+  | { kind: "polaroids"; heading: Heading; theme: Theme; logo?: Picture; photos: Picture[]; decor?: Decor[] }
+  /** Style sheet: a cut-out and a print on one side; style notes and the colour palette on the other. */
+  | {
+      kind: "identity";
+      heading: Heading;
+      theme: Theme;
+      cutout: Picture;
+      print: Picture;
+      notes: { label: string; value: string }[];
+      palette: { name: string; hex: string }[];
+      decor?: Decor[];
+    }
+  /** One sentence set large, e.g. the result of the work. */
+  | { kind: "statement"; eyebrow: string; text: string; theme: Theme; decor?: Decor[] }
   /** One picture, edge to edge, with a gentle parallax drift. The heading, if any, sits above it. */
   | { kind: "full"; picture: Picture; heading?: Heading; theme?: Theme }
   /** Logos side by side on a plain background. */
@@ -45,21 +82,21 @@ export type Section =
   | { kind: "staggered"; heading: Heading; theme: Theme; left: Picture[]; right: Picture[]; decor?: Decor[] }
   /** Swipeable strip of slides (Instagram stories). */
   | { kind: "carousel"; heading: Heading; theme: Theme; slides: Picture[] }
-  /** Text on one side, one picture on the other. */
-  | { kind: "spotlight"; heading: Heading; theme: Theme; picture: Picture }
+  /** Text on one side, one picture on the other (`reverse` puts the picture first). */
+  | { kind: "spotlight"; heading: Heading; theme: Theme; picture: Picture; logo?: Picture; reverse?: boolean }
   /** Grid of looping clips. */
   | { kind: "clips"; heading: Heading; theme: Theme; clips: Clip[]; decor?: Decor[] }
   /** A line from the campaign set large over a full-bleed picture. */
   | { kind: "quote"; quote: string; cite: string; picture: Picture };
 
 export type CaseStudy = {
-  /** Full-screen picture at the top of the page. */
-  cover: Picture;
+  /** Full-screen picture at the top of the page. `position` is a CSS object-position for narrow screens' crop. */
+  cover: Picture & { position?: string };
   intro: {
     lead: string[];
     facts: { label: string; value: string }[];
-    feature: Picture;
-    gallery: Picture[];
+    feature?: Picture;
+    gallery?: Picture[];
   };
   sections: Section[];
   /** Closing band: "Thank you for watching", the project logo, and optional device mockups. */

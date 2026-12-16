@@ -13,6 +13,23 @@
   --animate-float: float 7s ease-in-out infinite;
   /* Figma: hero Frame Step=1 → Step=2, Smart Animate, ease-out, 0.8s, on load */
   --animate-settle: settle 0.8s cubic-bezier(0, 0, 0.58, 1) both;
+  /* A strip of slides drifting left forever (Figma: SMF "Stories" Carousel=Start → End, linear). The
+     strip holds its slides twice, so moving it by half loops seamlessly. Duration is set inline. */
+  --animate-marquee: marquee 30s linear infinite;
+  /* SMF batik strip (Figma: "Batik Animation", Start → End, linear): moves one tile per cycle. */
+  --animate-ribbon: ribbon 5s linear infinite;
+
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
+
+  @keyframes ribbon {
+    to {
+      translate: 0 calc(var(--tile) * -1);
+    }
+  }
 
   /* Starts from the offset given in --fx / --fy / --fr and settles at the element's own position. */
   @keyframes settle {
@@ -48,12 +65,20 @@ html {
     transition:
       opacity 900ms var(--ease-out-expo) var(--reveal-delay, 0ms),
       translate 1100ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+      scale 1100ms var(--ease-out-expo) var(--reveal-delay, 0ms),
       clip-path 1300ms var(--ease-out-expo) var(--reveal-delay, 0ms);
   }
 
   [data-reveal="rise"]:not([data-shown]) {
     opacity: 0;
     translate: 0 48px;
+  }
+
+  /* Prints dropped onto a table: fall in slightly from above, a touch larger. */
+  [data-reveal="drop"]:not([data-shown]) {
+    opacity: 0;
+    translate: 0 -40px;
+    scale: 1.08;
   }
 
   [data-reveal="fade"]:not([data-shown]) {
@@ -100,6 +125,47 @@ html {
   }
   to {
     translate: 0 8%;
+  }
+}
+
+/* Timer for components/case-study/Slideshow.tsx: one run is one picture; it doubles as a story's progress bar. */
+@keyframes slideshow-tick {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+/* ---------- Case study details ---------- */
+
+/* Posts cropped square that open to their full 4:5 on hover (Figma: Content=0X, State=Default → Hover,
+   Smart Animate, ease-out, 0.3s). Touch screens can't hover, so they show the full post. */
+.peek {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.14));
+}
+
+.peek-picture {
+  position: absolute;
+  inset: 0;
+}
+
+@media (hover: hover) {
+  .peek {
+    aspect-ratio: 1;
+  }
+
+  .peek-picture {
+    inset: -12.5% 0;
+    clip-path: inset(10% 0);
+    transition: clip-path 300ms cubic-bezier(0, 0, 0.58, 1);
+  }
+
+  .peek:hover .peek-picture {
+    clip-path: inset(0);
   }
 }
 

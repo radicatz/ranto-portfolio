@@ -1,15 +1,20 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import halftone from "@/assets/images/textures/halftone.png";
 import { Reveal } from "@/components/motion/Reveal";
-import type { CaseStudy, Decor, Heading, Picture, Section, Theme } from "@/content/case-studies/types";
+import type { CaseStudy, Decor, Heading, Picture, Profile, Section, Theme } from "@/content/case-studies/types";
 import { AutoplayVideo } from "./AutoplayVideo";
 import { Carousel } from "./Carousel";
+import { Slideshow } from "./Slideshow";
 
 // Layouts for each section kind in content/case-studies/types.ts. Every picture and text block
 // animates in as it scrolls into view (components/motion/Reveal.tsx); items in a grid are staggered.
 
 const STAGGER = 120;
+/** How long each Instagram story stays up. */
+const STORY_MS = 3200;
+/** How long each post stays up in a feed square that cycles. */
+const FEED_MS = 2800;
 
 export function CaseStudySections({ study }: { study: CaseStudy }) {
   // Only sections with a heading are numbered (01, 02, …).
@@ -47,6 +52,30 @@ function SectionView({ section, number }: { section: Section; number: number }) 
                 <Image src={logo.src} alt={logo.alt} sizes="320px" className="h-full w-auto object-contain" />
               </Reveal>
             ))}
+          </div>
+        </Band>
+      );
+    case "brands":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36" backdrop={section.ribbon && <Ribbon src={section.ribbon} />}>
+          <div className={section.ribbon ? "pl-12 md:pl-40" : undefined}>
+            <SectionHeading heading={section.heading} number={number} />
+            <div className="mx-auto mt-16 grid max-w-[1440px] items-center gap-14 px-6 md:mt-24 md:grid-cols-12 md:px-16">
+              <Reveal variant="fade" className="md:col-span-4">
+                <Image src={section.parent.src} alt={section.parent.alt} sizes="320px" className="h-auto w-40 md:w-full md:max-w-[300px]" />
+              </Reveal>
+              <div className="grid gap-12 sm:grid-cols-2 md:col-span-7 md:col-start-6">
+                {section.brands.map((b, i) => (
+                  <Reveal key={b.name} delay={(i + 1) * STAGGER}>
+                    <div className="flex h-14 items-end md:h-16">
+                      <Image src={b.logo.src} alt={b.logo.alt} sizes="320px" className="h-auto max-h-full w-auto max-w-full" />
+                    </div>
+                    <p className="mt-6 font-instrument text-3xl italic text-(--accent) md:text-4xl">{b.name}</p>
+                    <p className="mt-3 max-w-sm text-lg font-light leading-relaxed">{b.text}</p>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
           </div>
         </Band>
       );
@@ -93,7 +122,12 @@ function SectionView({ section, number }: { section: Section; number: number }) 
       return (
         <Band theme={section.theme} className="py-24 md:py-36">
           <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-6 md:grid-cols-12 md:px-16">
-            <div className="md:col-span-5">
+            <div className={section.reverse ? "md:col-span-5 md:col-start-8 md:row-start-1" : "md:col-span-5"}>
+              {section.logo && (
+                <Reveal className="mb-10 md:mb-14">
+                  <Image src={section.logo.src} alt={section.logo.alt} sizes="120px" className="h-16 w-auto md:h-24" />
+                </Reveal>
+              )}
               <HeadingText heading={section.heading} number={number} />
               {section.heading.body && (
                 <Reveal delay={STAGGER} className="mt-8 max-w-md text-lg font-light leading-relaxed md:text-xl">
@@ -101,7 +135,11 @@ function SectionView({ section, number }: { section: Section; number: number }) 
                 </Reveal>
               )}
             </div>
-            <Shot picture={section.picture} className="md:col-span-6 md:col-start-7" sizes="(min-width: 768px) 45vw, 100vw" />
+            <Shot
+              picture={section.picture}
+              className={section.reverse ? "md:col-span-6 md:col-start-1 md:row-start-1" : "md:col-span-6 md:col-start-7"}
+              sizes="(min-width: 768px) 45vw, 100vw"
+            />
           </div>
         </Band>
       );
@@ -141,17 +179,184 @@ function SectionView({ section, number }: { section: Section; number: number }) 
           </Reveal>
         </section>
       );
+    case "stories":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <Decorations decor={section.decor} />
+          <SectionHeading heading={section.heading} number={number} />
+          {section.phone ? (
+            // grid-cols-1 (a column that may shrink) and min-w-0 keep the marquee's long strip from widening the column.
+            <div className="relative mx-auto mt-16 grid max-w-[1440px] grid-cols-1 items-center gap-12 md:mt-24 md:grid-cols-12 md:gap-8 md:pl-16">
+              <Reveal variant="drop" className="mx-auto w-[68vw] max-w-[320px] md:col-span-4 md:w-full">
+                <Phone frame={section.phone.frame} profile={section.phone.profile} stories={section.sets[0]} />
+              </Reveal>
+              <div className="min-w-0 md:col-span-8">
+                <Marquee items={section.sets.flat()} />
+              </div>
+            </div>
+          ) : (
+            <div className="relative mx-auto mt-16 flex max-w-[1180px] snap-x snap-mandatory gap-5 overflow-x-auto px-6 pt-2 pb-8 [scrollbar-width:none] sm:grid sm:grid-cols-3 sm:overflow-visible md:mt-24 md:gap-10 md:px-16 [&::-webkit-scrollbar]:hidden">
+              {section.sets.map((set, i) => (
+                <Reveal key={i} variant="image" delay={i * STAGGER} className="w-[70vw] max-w-[360px] shrink-0 snap-center sm:w-auto">
+                  <Slideshow
+                    story
+                    frames={set}
+                    interval={STORY_MS}
+                    offset={i * 700}
+                    sizes="(min-width: 640px) 30vw, 70vw"
+                    className="aspect-[9/16] rounded-2xl shadow-[0_24px_48px_-20px_rgba(0,0,0,0.35)]"
+                  />
+                </Reveal>
+              ))}
+            </div>
+          )}
+        </Band>
+      );
+    case "feed":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <Decorations decor={section.decor} />
+          <SectionHeading heading={section.heading} number={number} />
+          <div className="relative mx-auto mt-16 grid max-w-[1312px] grid-cols-2 gap-3 px-6 sm:grid-cols-3 md:mt-24 md:gap-8 md:px-16">
+            {section.cells.map((cell, i) => (
+              <Reveal key={i} variant="image" delay={(i % 3) * STAGGER} className="shadow-[0_18px_40px_-12px_rgba(0,0,0,0.3)]">
+                <Slideshow frames={cell} interval={FEED_MS} offset={i * 450} sizes="(min-width: 640px) 30vw, 50vw" className="aspect-square" />
+              </Reveal>
+            ))}
+          </div>
+        </Band>
+      );
+    case "posts":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <Decorations decor={section.decor} />
+          <SectionHeading heading={section.heading} number={number} />
+          <ul className="relative mx-auto mt-16 grid max-w-[1180px] grid-cols-2 gap-x-4 gap-y-8 px-6 sm:grid-cols-3 md:mt-24 md:gap-x-10 md:gap-y-14 md:px-16">
+            {section.posts.map((p, i) => (
+              // Alternate tilts like the Figma frames, so the grid reads as prints laid out by hand.
+              <li key={i} className="relative hover:z-10" style={{ rotate: `${(Math.floor(i / 3) + i) % 2 ? 1 : -1}deg` }}>
+                <Reveal delay={(i % 3) * STAGGER} className="peek">
+                  <div className="peek-picture">
+                    <Image src={p.src} alt={p.alt} fill sizes="(min-width: 640px) 30vw, 50vw" placeholder="blur" className="object-cover" />
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </Band>
+      );
+    case "polaroids":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <Decorations decor={section.decor} />
+          <div className="relative mx-auto grid max-w-[1440px] items-center gap-16 px-6 md:grid-cols-12 md:px-16">
+            <div className="relative mb-6 aspect-[4/5] md:col-span-6 md:mb-0">
+              {section.photos.slice(0, PILE.length).map((p, i) => (
+                <div
+                  key={i}
+                  className="absolute"
+                  style={{ left: `${PILE[i].left}%`, top: `${PILE[i].top}%`, width: `${PILE[i].width}%`, rotate: `${PILE[i].rotate}deg` }}
+                >
+                  <Print picture={p} delay={i * STAGGER} sizes="(min-width: 768px) 28vw, 60vw" />
+                </div>
+              ))}
+            </div>
+            <div className="md:col-span-5 md:col-start-8">
+              {section.logo && (
+                <Reveal className="mb-10 md:mb-14">
+                  <Image src={section.logo.src} alt={section.logo.alt} sizes="400px" className="h-auto w-64 md:w-80" />
+                </Reveal>
+              )}
+              <HeadingText heading={section.heading} number={number} />
+              {section.heading.body && (
+                <Reveal delay={STAGGER} className="mt-8 max-w-md text-lg font-light leading-relaxed md:text-xl">
+                  <p>{section.heading.body}</p>
+                </Reveal>
+              )}
+            </div>
+          </div>
+        </Band>
+      );
+    case "identity":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <Decorations decor={section.decor} />
+          <div className="relative mx-auto grid max-w-[1440px] items-center gap-16 px-6 md:grid-cols-12 md:px-16">
+            <div className="relative pb-10 md:col-span-6">
+              <Reveal variant="fade" className="w-[86%]">
+                <Image src={section.cutout.src} alt={section.cutout.alt} sizes="(min-width: 768px) 42vw, 85vw" className="h-auto w-full" />
+              </Reveal>
+              <div className="absolute right-0 bottom-0 w-[40%] rotate-[6deg]">
+                <Print picture={section.print} delay={STAGGER * 2} sizes="(min-width: 768px) 20vw, 40vw" />
+              </div>
+            </div>
+            <div className="md:col-span-5 md:col-start-8">
+              <HeadingText heading={section.heading} number={number} />
+              {section.heading.body && (
+                <Reveal delay={STAGGER} className="mt-8 text-lg font-light leading-relaxed md:text-xl">
+                  <p>{section.heading.body}</p>
+                </Reveal>
+              )}
+              <dl className="mt-10 border-t border-current/15">
+                {section.notes.map((n, i) => (
+                  <Reveal key={n.label} delay={i * 60} className="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-current/15 py-3 md:grid-cols-[9rem_1fr]">
+                    <dt className="pt-1 text-xs uppercase tracking-[0.2em] text-(--accent)">{n.label}</dt>
+                    <dd>{n.value}</dd>
+                  </Reveal>
+                ))}
+              </dl>
+              {/* "Note styled for highlighted content": a card pinned at a slight angle. */}
+              <Reveal variant="drop" delay={STAGGER} className="mt-10 rotate-1 bg-white p-6 text-ink shadow-[0_16px_30px_-12px_rgba(0,0,0,0.25)] md:p-8">
+                <p className="font-instrument text-3xl italic text-(--accent)">Colours</p>
+                <ul className="mt-6 grid grid-cols-3 gap-4">
+                  {section.palette.map((c) => (
+                    <li key={c.hex} className="text-center">
+                      <span className="mx-auto block size-14 rounded-full ring-1 ring-black/10 md:size-16" style={{ backgroundColor: c.hex }} />
+                      <span className="mt-3 block text-sm">{c.name}</span>
+                      <span className="block text-xs uppercase tracking-wider text-ink/60">{c.hex}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </div>
+          </div>
+        </Band>
+      );
+    case "statement":
+      return (
+        <Band theme={section.theme} className="py-28 md:py-44">
+          <Decorations decor={section.decor} />
+          <div className="relative mx-auto max-w-[1440px] px-6 md:px-16">
+            <Reveal as="p" className="text-xs uppercase tracking-[0.25em] text-(--accent) md:text-sm">
+              {section.eyebrow}
+            </Reveal>
+            <Reveal as="p" delay={80} className="mt-6 max-w-5xl font-instrument text-4xl italic leading-[1.08] md:text-7xl">
+              {section.text}
+            </Reveal>
+          </div>
+        </Band>
+      );
   }
 }
 
 // ---------- Cover, intro and outro ----------
 
-export function CaseStudyCover({ picture }: { picture: Picture }) {
+export function CaseStudyCover({ picture }: { picture: CaseStudy["cover"] }) {
   return (
     <section className="relative h-[70svh] overflow-hidden bg-ink md:h-svh">
       <Reveal variant="image" className="absolute inset-0 overflow-hidden">
         <div className="parallax absolute inset-x-0 -inset-y-[10%]">
-          <Image src={picture.src} alt={picture.alt} fill sizes="100vw" preload fetchPriority="high" placeholder="blur" className="object-cover" />
+          <Image
+            src={picture.src}
+            alt={picture.alt}
+            fill
+            sizes="100vw"
+            preload
+            fetchPriority="high"
+            placeholder="blur"
+            className="object-cover"
+            style={{ objectPosition: picture.position }}
+          />
         </div>
       </Reveal>
     </section>
@@ -188,14 +393,18 @@ export function CaseStudyIntro({ name, study }: { name: string; study: CaseStudy
         </div>
       </div>
 
-      <div className="mx-auto mt-20 max-w-[1440px] px-6 md:mt-32 md:px-16">
-        <Shot picture={feature} sizes="(min-width: 1440px) 1312px, 100vw" />
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3 md:mt-8 md:gap-8">
-          {gallery.map((p, i) => (
-            <Shot key={i} picture={p} delay={i * STAGGER} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[3/2]" fill />
-          ))}
+      {(feature || gallery) && (
+        <div className="mx-auto mt-20 max-w-[1440px] px-6 md:mt-32 md:px-16">
+          {feature && <Shot picture={feature} sizes="(min-width: 1440px) 1312px, 100vw" />}
+          {gallery && (
+            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3 md:mt-8 md:gap-8">
+              {gallery.map((p, i) => (
+                <Shot key={i} picture={p} delay={i * STAGGER} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[3/2]" fill />
+              ))}
+            </div>
+          )}
         </div>
-      </div>
+      )}
     </section>
   );
 }
@@ -234,7 +443,18 @@ export function CaseStudyOutro({ study }: { study: CaseStudy }) {
 
 // ---------- Building blocks ----------
 
-function Band({ theme, className = "", children }: { theme: Theme; className?: string; children: ReactNode }) {
+function Band({
+  theme,
+  className = "",
+  backdrop,
+  children,
+}: {
+  theme: Theme;
+  className?: string;
+  /** Drawn behind the content across the whole band, padding included. */
+  backdrop?: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <section className={`relative overflow-hidden ${className}`} style={{ backgroundColor: theme.bg, color: theme.text }}>
       {theme.texture && (
@@ -244,6 +464,7 @@ function Band({ theme, className = "", children }: { theme: Theme; className?: s
           style={{ backgroundImage: `url(${halftone.src})`, backgroundSize: "540px" }}
         />
       )}
+      {backdrop}
       <div className="relative" style={{ "--accent": theme.accent } as CSSProperties}>
         {children}
       </div>
@@ -312,6 +533,25 @@ function Shot({
   );
 }
 
+/** A photo printed with a white border, thicker at the bottom (Figma: "Photo frame styled image"). */
+function Print({ picture, delay, sizes }: { picture: Picture; delay: number; sizes: string }) {
+  return (
+    <Reveal variant="drop" delay={delay} className="bg-white p-[3.5%] pb-[12%] shadow-[0_16px_30px_-10px_rgba(0,0,0,0.3)]">
+      <Image src={picture.src} alt={picture.alt} sizes={sizes} placeholder="blur" className="block h-auto w-full" />
+    </Reveal>
+  );
+}
+
+// Where each print lands in a pile, in % of the pile's box (4:5), with its tilt in degrees.
+// Landscape and portrait slots alternate, as in Figma's "Empower Her - Overview".
+const PILE = [
+  { left: 0, top: 3, width: 60, rotate: -5 },
+  { left: 54, top: 0, width: 42, rotate: 4 },
+  { left: 6, top: 37, width: 58, rotate: 3 },
+  { left: 58, top: 40, width: 40, rotate: -6 },
+  { left: 18, top: 62, width: 58, rotate: -2 },
+];
+
 function FullBleed({ picture, bg }: { picture: Picture; bg?: string }) {
   const { width, height } = picture.src;
   return (
@@ -325,6 +565,88 @@ function FullBleed({ picture, bg }: { picture: Picture; bg?: string }) {
   );
 }
 
+/**
+ * A pattern strip down the side of a band, scrolling up forever (Figma: SMF "Batik Animation").
+ * `src` is one repeat of the pattern; the strip moves exactly one repeat per cycle, so it loops seamlessly.
+ */
+function Ribbon({ src }: { src: StaticImageData }) {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-y-0 left-0 w-(--w) overflow-hidden [--w:40px] md:left-12 md:[--w:110px]"
+      style={{ "--tile": `calc(var(--w) * ${src.height / src.width})` } as CSSProperties}
+    >
+      <div
+        className="absolute inset-x-0 top-0 motion-safe:animate-ribbon"
+        style={{
+          height: "calc(100% + var(--tile))",
+          backgroundImage: `url(${src.src})`,
+          backgroundSize: "100% var(--tile)",
+          backgroundRepeat: "repeat-y",
+        }}
+      />
+    </div>
+  );
+}
+
+/** A phone with stories playing on it (Figma: "IG Stories/User default" on "iPhone 13 Max - Gold Finish"). */
+function Phone({ frame, profile, stories }: { frame: Picture; profile: Profile; stories: Picture[] }) {
+  return (
+    <div className="@container relative aspect-[541/1086]">
+      {/* The screen, measured from the transparent area of the frame picture. */}
+      <div
+        className="absolute flex flex-col overflow-hidden rounded-[13%/6%] bg-black text-white"
+        style={{ left: "7.02%", top: "2.49%", width: "85.77%", height: "92.54%" }}
+      >
+        <div className="flex h-[5.6%] shrink-0 items-center px-[9%] text-[3.6cqw] font-semibold">9:41</div>
+        <Slideshow story frames={stories} interval={STORY_MS} sizes="300px" className="aspect-[9/16] w-full shrink-0 rounded-[3cqw]">
+          <div className="flex items-center gap-[2.5cqw] px-[3.5cqw] pt-[5cqw] text-[3.4cqw]">
+            <span className="grid size-[8cqw] place-items-center rounded-full bg-white">
+              <Image src={profile.avatar.src} alt="" className="h-[55%] w-auto" />
+            </span>
+            <span className="font-semibold">{profile.handle}</span>
+            <span className="text-white/70">10h</span>
+          </div>
+        </Slideshow>
+        <div aria-hidden className="flex flex-1 items-center gap-[3.5cqw] px-[3.5cqw]">
+          <span className="flex-1 rounded-full border border-white/50 px-[4cqw] py-[2.2cqw] text-[3.2cqw]">Send message</span>
+          <svg viewBox="0 0 24 24" className="size-[6cqw]" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" strokeLinejoin="round" />
+          </svg>
+          <svg viewBox="0 0 24 24" className="size-[6cqw]" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path d="M21 3 3 10.5l7 2.5m11-10-8 18-3-8m11-10L10 13" strokeLinejoin="round" />
+          </svg>
+        </div>
+      </div>
+      <Image src={frame.src} alt={frame.alt} fill sizes="320px" className="pointer-events-none select-none" />
+    </div>
+  );
+}
+
+/** Every story sliding past (Figma: SMF "Stories" carousel). Pauses under the mouse; with reduced motion it stands still and scrolls by hand. */
+function Marquee({ items }: { items: Picture[] }) {
+  const strip = (copy: boolean) => (
+    <ul aria-hidden={copy || undefined} className="flex shrink-0 gap-4 pr-4 md:gap-6 md:pr-6">
+      {items.map((p, i) => (
+        <li key={i} className="w-36 shrink-0 overflow-hidden rounded-xl sm:w-44 md:w-52">
+          <Image src={p.src} alt={copy ? "" : p.alt} sizes="208px" placeholder="blur" draggable={false} className="h-auto w-full select-none" />
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <Reveal
+      variant="fade"
+      className="group overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto"
+    >
+      <div className="flex w-max group-hover:[animation-play-state:paused] motion-safe:animate-marquee" style={{ animationDuration: `${items.length * 5}s` }}>
+        {strip(false)}
+        {strip(true)}
+      </div>
+    </Reveal>
+  );
+}
+
 const corners: Record<Decor["corner"], string> = {
   "top-right": "-top-[12%] -right-[10%] md:-top-24 md:-right-24",
   "top-left": "-top-[12%] -left-[10%] md:-top-24 md:-left-24",
@@ -332,7 +654,14 @@ const corners: Record<Decor["corner"], string> = {
   "bottom-left": "-bottom-[12%] -left-[10%] md:-bottom-24 md:-left-24",
 };
 
-/** Sun patterns from the Figma frames, half off the edge, drifting gently. */
+const insetCorners: Record<Decor["corner"], string> = {
+  "top-right": "-top-20 right-4 md:-top-24 md:right-10",
+  "top-left": "-top-20 left-4 md:-top-24 md:left-10",
+  "bottom-right": "-bottom-20 right-4 md:-bottom-24 md:right-10",
+  "bottom-left": "-bottom-20 left-4 md:-bottom-24 md:left-10",
+};
+
+/** Patterns and doodles from the Figma frames, at the corners, drifting gently. */
 function Decorations({ decor }: { decor?: Decor[] }) {
   if (!decor) return null;
   return (
@@ -343,7 +672,8 @@ function Decorations({ decor }: { decor?: Decor[] }) {
           variant="fade"
           delay={300}
           aria-hidden
-          className={`pointer-events-none absolute w-[45vw] max-w-[428px] ${corners[d.corner]}`}
+          className={`pointer-events-none absolute ${d.inset ? `w-[40vw] ${insetCorners[d.corner]}` : `w-[45vw] ${corners[d.corner]}`}`}
+          style={{ maxWidth: d.size ?? 428 }}
         >
           <div style={{ rotate: `${d.rotate ?? 0}deg` }}>
             <Image
