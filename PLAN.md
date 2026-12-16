@@ -236,24 +236,26 @@ Each case study is a list of section blocks in `content/case-studies/<slug>.ts`,
 
 ## 6. Needed from Ranto
 
+All approved by Ranto on 2026-12-16: the Home intro draft, the copy of all six case studies (including the Chateau "Midnight" colour name and publishing the Bayern Munchen concept as it is) and the videos as they are.
+
 - [x] Sign in once to GitHub and Vercel (Phase 0)
 - [x] GitHub repository URL for this site (Phase 0)
 - [x] LinkedIn profile URL (Phase 1)
 - [x] Import the repo in Vercel (Phase 0)
-- [ ] New Home intro text, or approval of the draft in `lib/site.ts` (Phase 1)
+- [x] New Home intro text, or approval of the draft in `lib/site.ts` (Phase 1)
 - [x] Which projects to keep, and their order (Phase 1)
 - [x] Qurious Media: confidential, no case study (Phase 1)
-- [ ] Review the Vienna case study and its copy; it's the template for the other five (Phase 4)
-- [ ] Review the SMF case study and its copy (Phase 4)
-- [ ] Review the Enine case study and its copy, including the reel titles and the "2,000+ followers in two months" result taken from the CV (Phase 4)
-- [ ] Review the Medan Central Market case study and its copy: the letter meanings (M, C, Central), the zone each colour family belongs to (read from the wall murals), the billboard line, and the alt text for the 27 motif photos (Phase 4)
-- [ ] Review the Chateau case study and its copy. Figma names two colours "Ivory Chiffon"; the second (#141A26) is called "Midnight" on the site for now. The two food photos come from Pexels and Unsplash, so the copy calls them photography direction, not shoots (Phase 4)
-- [ ] Review the Bayern Munchen case study and its copy. It is an unofficial concept for a real club, and the page says so ("Self-initiated concept", "not commissioned"). It shows the club's current crest in the before/after, and real players' photos in the stories and posts, as in the Figma file; decide whether that's fine to publish (Phase 4)
-- [ ] Add ranto-design.vercel.app in Vercel (Phase 0)
+- [x] Review the Vienna case study and its copy; it's the template for the other five (Phase 4)
+- [x] Review the SMF case study and its copy (Phase 4)
+- [x] Review the Enine case study and its copy, including the reel titles and the "2,000+ followers in two months" result taken from the CV (Phase 4)
+- [x] Review the Medan Central Market case study and its copy: the letter meanings (M, C, Central), the zone each colour family belongs to (read from the wall murals), the billboard line, and the alt text for the 27 motif photos (Phase 4)
+- [x] Review the Chateau case study and its copy. Figma names two colours "Ivory Chiffon"; the second (#141A26) is called "Midnight" on the site for now. The two food photos come from Pexels and Unsplash, so the copy calls them photography direction, not shoots (Phase 4)
+- [x] Review the Bayern Munchen case study and its copy. It is an unofficial concept for a real club, and the page says so ("Self-initiated concept", "not commissioned"). It shows the club's current crest in the before/after, and real players' photos in the stories and posts, as in the Figma file; decide whether that's fine to publish (Phase 4)
+- [x] Add ranto-design.vercel.app in Vercel (Phase 0)
 - [x] Source files for the Vienna motion GIFs and high-quality assets (Phase 3)
 - [x] Pick a design direction (Phase 2)
-- [ ] Source video files, if the Figma versions are previews only (Phase 3)
-- [ ] Final review before launch (Phase 6)
+- [x] Source video files, if the Figma versions are previews only (Phase 3)
+- [x] Final review before launch (Phase 6)
 
 ---
 
