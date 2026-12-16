@@ -137,7 +137,7 @@ export type Section =
   /** The parts of a logo, each with what it stands for. */
   | { kind: "parts"; heading: Heading; theme: Theme; parts: Part[] }
   /** The colour palette: main colours as tall bars, then families of tints. Click a colour to copy it. */
-  | { kind: "palette"; heading: Heading; theme: Theme; main: Swatch[]; families: { name: string; swatches: Swatch[] }[] }
+  | { kind: "palette"; heading: Heading; theme: Theme; main: Swatch[]; families?: { name: string; swatches: Swatch[] }[] }
   /** Traditional motifs by group, each above the icon drawn from it; the icon takes one of `colors` on hover. */
   | { kind: "motifs"; heading: Heading; theme: Theme; groups: { name: string; motifs: Motif[] }[]; colors: string[] }
   /** Edge-to-edge frames that cut from one to the next on a timer (Figma: After delay → Change to, instant). */

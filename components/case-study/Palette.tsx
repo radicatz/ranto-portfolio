@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import type { Swatch } from "@/content/case-studies/types";
 
@@ -16,7 +16,7 @@ function inkFor(hex: string) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? "#101023" : "#ffffff";
 }
 
-export function Palette({ main, families }: { main: Swatch[]; families: { name: string; swatches: Swatch[] }[] }) {
+export function Palette({ main, families = [] }: { main: Swatch[]; families?: { name: string; swatches: Swatch[] }[] }) {
   const [copied, setCopied] = useState<string | null>(null);
 
   useEffect(() => {
@@ -47,15 +47,17 @@ export function Palette({ main, families }: { main: Swatch[]; families: { name: 
 
   return (
     <div className="relative mx-auto mt-12 max-w-[1440px] px-6 md:mt-16 md:px-16">
-      <ul className="grid grid-cols-2 gap-px sm:grid-cols-3 md:grid-cols-5">
+      <ul className="grid grid-cols-2 gap-px sm:grid-cols-(--cols)" style={{ "--cols": `repeat(${main.length}, minmax(0, 1fr))` } as CSSProperties}>
         {main.map((s, i) => (
-          <li key={s.hex} className={i === 0 ? "col-span-2 sm:col-span-1" : undefined}>
+          // An odd count on phones: the first colour takes the whole first row.
+          <li key={s.hex} className={i === 0 && main.length % 2 ? "col-span-2 sm:col-span-1" : undefined}>
             <Reveal variant="rise" delay={i * 80} className="h-full">
               {chip(s, "h-36 md:h-[22rem] ring-1 ring-inset ring-black/5")}
             </Reveal>
           </li>
         ))}
       </ul>
+      {families.length > 0 && (
       <div className="mt-px grid gap-x-4 gap-y-8 pt-6 md:grid-cols-2 md:gap-y-6">
         {families.map((f, i) => (
           <div key={f.name}>
@@ -74,6 +76,7 @@ export function Palette({ main, families }: { main: Swatch[]; families: { name: 
           </div>
         ))}
       </div>
+      )}
       <p aria-live="polite" className="sr-only">
         {copied ? `Copied ${copied.toUpperCase()}` : ""}
       </p>

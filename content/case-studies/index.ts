@@ -1,4 +1,5 @@
 import type { CaseStudy } from "./types";
+import { chateau } from "./chateau";
 import { enine } from "./enine";
 import { mcm } from "./mcm";
 import { smf } from "./smf";
@@ -10,4 +11,5 @@ export const caseStudies: Partial<Record<string, CaseStudy>> = {
   enine,
   "medan-central-market": mcm,
   vienna,
+  chateau,
 };

@@ -139,7 +139,8 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
   - [x] SMF → `assets/images/work/smf/` (61 files, ~2.9 MB): 24 DS Modest feed posts, 13 stories, 6 Empower Her posts, prints, cut-outs, logos, batik tile and doodles (SVG)
   - [x] Enine → `assets/images/work/enine/` (90 files, ~9.6 MB): identity posters, 16 story highlights, the three social accounts (mockups and full-page captures), collaterals, 17 photos, reel covers, 7 collaboration sets, website mockups and the logo (SVG)
   - [x] Medan Central Market → `assets/images/work/mcm/` (82 files, ~2.6 MB): cover, logo, wordmarks, logo variations, the three letter meanings, 27 motif photos with their 27 icons (SVG), 6 pattern frames (SVG), merchandise, billboard, posters and the 4 wall murals; logo construction and logo animation GIFs → `public/videos/mcm/` (MP4, 0.6 MB and 0.2 MB)
-  - [ ] Chateau, Bayern Munchen
+  - [x] Chateau → `assets/images/work/chateau/` (20 files, ~2.5 MB): cover, logo and 4 variations (SVG), 3 interior renders, heavy and soft patterns, 2 food photos, signage screen, aprons, menu, bags, food wrap and placemat
+  - [ ] Bayern Munchen
 - [x] Export the six circle hover photos (`279:3600`) to `assets/images/hover/`
 - [ ] Export the Streamline Home / Back to Top icons (simple stand-ins in `components/FloatingNav.tsx` for now)
 - [ ] Compress Motion and Videography clips to MP4 (target under ~10 MB each). Put longer videos on YouTube or Vimeo (free) and embed them.
@@ -170,7 +171,7 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
   - [x] SMF (`content/case-studies/smf.ts`)
   - [x] Enine (`content/case-studies/enine.ts`)
   - [x] Medan Central Market (`content/case-studies/mcm.ts`)
-  - [ ] Chateau
+  - [x] Chateau (`content/case-studies/chateau.ts`)
   - [ ] Bayern Munchen
 - [x] Next project link at the bottom of each case study
 
@@ -220,7 +221,7 @@ d:\Ranto\Portfolio
 └── PLAN.md
 ```
 
-Current state: Direction A is the home page (`app/page.tsx`). `app/work/[slug]/page.tsx` renders the full case study when one exists in `content/case-studies/` (SMF, Enine, Medan Central Market and Vienna so far) and the cover and basics otherwise.
+Current state: Direction A is the home page (`app/page.tsx`). `app/work/[slug]/page.tsx` renders the full case study when one exists in `content/case-studies/` (SMF, Enine, Medan Central Market, Vienna and Chateau so far) and the cover and basics otherwise.
 
 Each case study is a list of section blocks in `content/case-studies/<slug>.ts`, registered in `content/case-studies/index.ts`, so adding a project means adding one content file and its images. No new page code is needed.
 
@@ -239,6 +240,7 @@ Each case study is a list of section blocks in `content/case-studies/<slug>.ts`,
 - [ ] Review the SMF case study and its copy (Phase 4)
 - [ ] Review the Enine case study and its copy, including the reel titles and the "2,000+ followers in two months" result taken from the CV (Phase 4)
 - [ ] Review the Medan Central Market case study and its copy: the letter meanings (M, C, Central), the zone each colour family belongs to (read from the wall murals), the billboard line, and the alt text for the 27 motif photos (Phase 4)
+- [ ] Review the Chateau case study and its copy. Figma names two colours "Ivory Chiffon"; the second (#141A26) is called "Midnight" on the site for now. The two food photos come from Pexels and Unsplash, so the copy calls them photography direction, not shoots (Phase 4)
 - [ ] Add ranto-design.vercel.app in Vercel (Phase 0)
 - [ ] Source files for the two large Vienna motion GIFs, or a Figma token (Phase 3)
 - [x] Pick a design direction (Phase 2)

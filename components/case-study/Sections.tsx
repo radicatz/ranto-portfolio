@@ -58,9 +58,13 @@ function SectionView({ section, number }: { section: Section; number: number }) 
         return (
           <Band theme={section.theme} className="py-24 md:py-36">
             <SectionHeading heading={section.heading} number={number} />
-            <div className="mx-auto mt-16 grid max-w-[1180px] grid-cols-2 items-center justify-items-center gap-x-6 gap-y-16 px-6 md:mt-24 md:grid-cols-3 md:gap-y-28 md:px-16">
+            <div
+              className={`mx-auto mt-16 grid max-w-[1180px] grid-cols-2 items-center justify-items-center gap-x-6 gap-y-16 px-6 md:mt-24 md:gap-y-28 md:px-16 ${
+                section.logos.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"
+              }`}
+            >
               {section.logos.map((logo, i) => (
-                <Reveal key={i} variant="drop" delay={(i % 3) * STAGGER} className="flex w-full justify-center">
+                <Reveal key={i} variant="drop" delay={(i % 4) * STAGGER} className="flex w-full justify-center">
                   <Image
                     src={logo.src}
                     alt={logo.alt}
