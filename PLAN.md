@@ -101,9 +101,10 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
 - [x] GitHub and Vercel accounts (done by Ranto)
 - [x] Create the GitHub repository and push ([radicatz/ranto-portfolio](https://github.com/radicatz/ranto-portfolio))
 - [x] Import the GitHub repo in Vercel
-- [x] Live at **https://portfolio-omega-sepia-52.vercel.app** (can be renamed later in Vercel → Settings → Domains, still free)
+- [x] Live at **https://portfolio-omega-sepia-52.vercel.app** (can be renamed in Vercel → Settings → Domains, still free)
+- [ ] Confirm pushes deploy automatically: GitHub shows no Vercel deployments for `338159d` or `68a1558`, so check Vercel → Settings → Git is connected to `radicatz/ranto-portfolio`
 
-**Done when:** a placeholder page is live, and pushing a change updates it automatically. ✅
+**Done when:** a placeholder page is live, and pushing a change updates it automatically.
 
 ### Phase 1 — Content and fixes
 - [ ] Extract all text from Figma into content files
