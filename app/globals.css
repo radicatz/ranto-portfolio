@@ -37,6 +37,72 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ---------- Scroll reveal (components/motion/Reveal.tsx) ---------- */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 900ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+      translate 1100ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+      clip-path 1300ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal="rise"]:not([data-shown]) {
+    opacity: 0;
+    translate: 0 48px;
+  }
+
+  [data-reveal="fade"]:not([data-shown]) {
+    opacity: 0;
+  }
+
+  /* Wipe up from the bottom; the picture inside settles from a slight zoom.
+     Once shown, the clip opens past the edges so drop shadows aren't cut off. */
+  [data-reveal="image"] {
+    clip-path: inset(-15%);
+  }
+
+  [data-reveal="image"]:not([data-shown]) {
+    clip-path: inset(100% 0 0 0);
+    translate: 0 32px;
+  }
+
+  [data-reveal="image"] > * {
+    transition: scale 1600ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal="image"]:not([data-shown]) > * {
+    scale: 1.18;
+  }
+}
+
+/* ---------- Parallax for full-bleed pictures (scroll-driven, no JavaScript) ----------
+   The picture sits in a layer 20% taller than its frame and drifts as the frame crosses the screen.
+   Browsers without scroll-driven animations simply show it still. */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax {
+      animation: parallax linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes parallax {
+  from {
+    translate: 0 -8%;
+  }
+  to {
+    translate: 0 8%;
+  }
+}
+
 /* ---------- Page transitions (see components/motion/PageTransition.tsx) ----------
    Figma: clicking a project slides its page in from the top (ease-out, 0.3s) over the current page.
    Going back home slides the project page up and away. */

@@ -30,7 +30,17 @@ export type Project = {
   hover?: { src: StaticImageData; opacity: number };
 };
 
+/** Newest first. The home page circles, the work list and "Next project" all follow this order. */
 export const projects: Project[] = [
+  {
+    slug: "smf",
+    name: "SMF",
+    sector: "Modest fashion",
+    tags: ["Brand Design", "Social Media"],
+    cover: smf,
+    tint: "#ffffff",
+    hover: { src: smfHover, opacity: 1 },
+  },
   {
     slug: "enine",
     name: "Enine",
@@ -41,10 +51,19 @@ export const projects: Project[] = [
     hover: { src: enineHover, opacity: 1 },
   },
   {
+    slug: "medan-central-market",
+    name: "Medan Central Market",
+    sector: "Food & beverage",
+    tags: ["Brand Identity", "Pattern System"],
+    cover: medanCentralMarket,
+    tint: "#efe7b5",
+    hover: { src: medanCentralMarketHover, opacity: 0.2 },
+  },
+  {
     slug: "vienna",
     name: "Vienna",
     sector: "Residential",
-    tags: ["Brand Identity", "Collaterals", "Social Media"],
+    tags: ["Brand Identity", "Collaterals", "Social Media", "Motion"],
     cover: vienna,
     tint: "#0f3b2c",
     hover: { src: viennaHover, opacity: 0.2 },
@@ -57,24 +76,6 @@ export const projects: Project[] = [
     cover: chateau,
     tint: "#1d4253",
     hover: { src: chateauHover, opacity: 0.2 },
-  },
-  {
-    slug: "medan-central-market",
-    name: "Medan Central Market",
-    sector: "Food & beverage",
-    tags: ["Brand Identity", "Pattern System"],
-    cover: medanCentralMarket,
-    tint: "#efe7b5",
-    hover: { src: medanCentralMarketHover, opacity: 0.2 },
-  },
-  {
-    slug: "smf",
-    name: "SMF",
-    sector: "Modest fashion",
-    tags: ["Brand Design", "Social Media"],
-    cover: smf,
-    tint: "#ffffff",
-    hover: { src: smfHover, opacity: 1 },
   },
   {
     slug: "bayern-munchen",

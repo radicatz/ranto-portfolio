@@ -1,6 +1,8 @@
 export const site = {
   name: "Ranto Paskawan Lubis",
   shortName: "Ranto",
+  /** Production address (add it in Vercel → Settings → Domains). */
+  url: "https://ranto-design.vercel.app",
   role: "Graphic Designer & Developer",
   headline: "Standing out your brand?",
   intro:

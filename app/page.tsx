@@ -120,7 +120,8 @@ export default function Home() {
             <Image
               src={ranto}
               alt="Portrait of Ranto"
-              priority
+              preload
+              fetchPriority="high"
               sizes="(min-width: 1024px) 440px, 260px"
               className="pointer-events-none absolute bottom-0 left-1/2 z-10 h-full w-auto -translate-x-1/2 object-contain lg:h-[88%]"
             />

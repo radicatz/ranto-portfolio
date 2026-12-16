@@ -7,7 +7,8 @@ type Props = {
   className?: string;
   /** Font class for the fallback tile's name. */
   fallbackFont?: string;
-  priority?: boolean;
+  /** Preload as the page's main (LCP) image. */
+  preload?: boolean;
   /** Show the project name on the fallback tile (turn off when the caller already shows it). */
   showName?: boolean;
 };
@@ -18,7 +19,7 @@ export function ProjectCover({
   sizes,
   className = "",
   fallbackFont = "font-sans font-semibold",
-  priority = false,
+  preload = false,
   showName = true,
 }: Props) {
   if (project.cover) {
@@ -29,7 +30,8 @@ export function ProjectCover({
         fill
         sizes={sizes}
         placeholder="blur"
-        priority={priority}
+        preload={preload}
+        fetchPriority={preload ? "high" : undefined}
         className={`object-cover ${className}`}
       />
     );

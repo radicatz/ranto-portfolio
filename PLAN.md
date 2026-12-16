@@ -103,6 +103,7 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
 - [x] Import the GitHub repo in Vercel
 - [x] Live at **https://portfolio-omega-sepia-52.vercel.app** (can be renamed in Vercel → Settings → Domains, still free)
 - [ ] Confirm pushes deploy automatically: GitHub shows no Vercel deployments for `338159d` or `68a1558`, so check Vercel → Settings → Git is connected to `radicatz/ranto-portfolio`
+- [ ] Add the chosen address **ranto-design.vercel.app** in Vercel → Settings → Domains, and redirect the old one to it
 
 **Done when:** a placeholder page is live, and pushing a change updates it automatically.
 
@@ -110,8 +111,8 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
 - [ ] Extract all text from Figma into content files
 - [ ] Apply every fix in [section 3](#3-issues-to-fix)
 - [ ] Write a new Home intro
-- [ ] Decide which of the 6 projects stay, and in what order
-- [ ] Decide whether Qurious Media work gets its own case study
+- [x] All 6 projects stay, newest first: SMF, Enine, Medan Central Market, Vienna, Chateau, Bayern Munchen
+- [x] Qurious Media: no case study (the work is confidential)
 - [x] Bayern Munchen cover (last frame of the logo animation)
 - [ ] Confirm the sector and scope tags on each project (current ones are drafts in `content/projects.ts`)
 - [x] Software development section: IPP OrderFlow, Aga Portfolio Website, SGSI LIMS (`content/dev-projects.ts`)
@@ -133,6 +134,9 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
 
 ### Phase 3 — Images and video
 - [ ] Export photos and mockups from Figma at 2×, organized by project (from the Projects page)
+  - [x] Vienna → `assets/images/work/vienna/` (36 files, ~6.5 MB), clips → `public/videos/vienna/`
+  - [ ] Two Vienna motion GIFs (43 MB and 34 MB) are over the export tool's 32 MB limit and show a still frame for now: need the source files, or `FIGMA_ACCESS_TOKEN` set so they can be fetched
+  - [ ] SMF, Enine, Medan Central Market, Chateau, Bayern Munchen
 - [x] Export the six circle hover photos (`279:3600`) to `assets/images/hover/`
 - [ ] Export the Streamline Home / Back to Top icons (simple stand-ins in `components/FloatingNav.tsx` for now)
 - [ ] Compress Motion and Videography clips to MP4 (target under ~10 MB each). Put longer videos on YouTube or Vimeo (free) and embed them.
@@ -143,21 +147,24 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
 ### Phase 4 — Build
 - [ ] Global layout: fonts, colors, floating Home and Back to Top buttons, contact footer
 - [ ] Home page (desktop, tablet, phone)
-- [ ] Reusable section blocks:
-  - [ ] Full-width cover
-  - [ ] Text + image
-  - [ ] Logo grid
-  - [ ] Carousel
-  - [ ] Video
-  - [ ] Image gallery
-- [ ] **One case study as the template** (suggested: Vienna, which has the most varied sections). Review before continuing.
+- [x] Reusable section blocks (`components/case-study/Sections.tsx`, content types in `content/case-studies/types.ts`):
+  - [x] Full-width cover and full-bleed pictures (with parallax)
+  - [x] Text + image (`spotlight`)
+  - [x] Logo grid (`logos`)
+  - [x] Carousel (drag, swipe, arrows, progress bar)
+  - [x] Video (looping clips that play only on screen)
+  - [x] Image gallery (`staggered` two-column collage)
+  - [x] Quote over a full-bleed picture, intro with facts, "Thank you for watching" outro
+- [x] Scroll reveal animations on every picture and text block (`components/motion/Reveal.tsx`); off for reduced motion
+- [x] Section copy written for each case study section (drafts to check)
+- [x] **One case study as the template: Vienna** (`content/case-studies/vienna.ts`). **Review before continuing.**
 - [ ] Remaining case studies:
   - [ ] Bayern Munchen
   - [ ] Chateau
   - [ ] Medan Central Market
   - [ ] Enine
   - [ ] SMF
-- [ ] Next and previous project links at the bottom of each case study
+- [x] Next project link at the bottom of each case study
 
 **Breakpoints:** phone 375px · tablet 768px · desktop 1440px
 
@@ -205,9 +212,9 @@ d:\Ranto\Portfolio
 └── PLAN.md
 ```
 
-Current state: Direction A is the home page (`app/page.tsx`); `app/work/[slug]/page.tsx` shows each project's cover and basics until the full case studies are built in Phase 4.
+Current state: Direction A is the home page (`app/page.tsx`). `app/work/[slug]/page.tsx` renders the full case study when one exists in `content/case-studies/` (Vienna so far) and the cover and basics otherwise.
 
-Each case study is a list of section blocks in `content/projects/`, so adding a new project means adding one content file and its images. No new page code is needed.
+Each case study is a list of section blocks in `content/case-studies/<slug>.ts`, registered in `content/case-studies/index.ts`, so adding a project means adding one content file and its images. No new page code is needed.
 
 ---
 
@@ -218,8 +225,11 @@ Each case study is a list of section blocks in `content/projects/`, so adding a 
 - [x] LinkedIn profile URL (Phase 1)
 - [x] Import the repo in Vercel (Phase 0)
 - [ ] New Home intro text, or approval of the draft in `lib/site.ts` (Phase 1)
-- [ ] Which projects to keep, and their order (Phase 1)
-- [ ] Qurious Media images and text, if it gets a case study (Phase 1)
+- [x] Which projects to keep, and their order (Phase 1)
+- [x] Qurious Media: confidential, no case study (Phase 1)
+- [ ] Review the Vienna case study and its copy; it's the template for the other five (Phase 4)
+- [ ] Add ranto-design.vercel.app in Vercel (Phase 0)
+- [ ] Source files for the two large Vienna motion GIFs, or a Figma token (Phase 3)
 - [x] Pick a design direction (Phase 2)
 - [ ] Source video files, if the Figma versions are previews only (Phase 3)
 - [ ] Final review before launch (Phase 6)

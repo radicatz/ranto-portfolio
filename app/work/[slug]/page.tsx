@@ -4,11 +4,13 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { FloatingNav } from "@/components/FloatingNav";
 import { ProjectCover } from "@/components/ProjectCover";
+import { CaseStudyCover, CaseStudyIntro, CaseStudyOutro, CaseStudySections } from "@/components/case-study/Sections";
 import { PageTransition, SLIDE_IN } from "@/components/motion/PageTransition";
+import { caseStudies } from "@/content/case-studies";
 import { projects } from "@/content/projects";
 
-// Project page. For now it shows the cover and basics, so the click → slide-in transition and the
-// Home / Back to Top buttons can be tried. The full case study sections come in Phase 4.
+// Project page. Projects with a finished case study (content/case-studies) show it in full;
+// the rest show their cover and basics until their case study is built.
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -53,11 +55,24 @@ async function ProjectContent({ params }: { params: PageProps<"/work/[slug]">["p
 
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
+  const study = caseStudies[project.slug];
+
+  if (study) {
+    return (
+      <>
+        <CaseStudyCover picture={study.cover} />
+        <CaseStudyIntro name={project.name} study={study} />
+        <CaseStudySections study={study} />
+        <CaseStudyOutro study={study} />
+        <NextProject name={next.name} slug={next.slug} />
+      </>
+    );
+  }
 
   return (
     <>
       <section className="relative h-[60svh] md:h-[min(100svh,1024px)]">
-        <ProjectCover project={project} sizes="100vw" priority fallbackFont="font-instrument italic" />
+        <ProjectCover project={project} sizes="100vw" preload fallbackFont="font-instrument italic" />
       </section>
 
       <section className="mx-auto grid max-w-[1440px] gap-10 px-6 py-20 md:grid-cols-[1fr_1.3fr] md:px-16">
@@ -74,7 +89,7 @@ async function ProjectContent({ params }: { params: PageProps<"/work/[slug]">["p
             </div>
           </dl>
           <p className="rounded-2xl border border-dashed border-white/20 p-6 text-sm leading-relaxed text-white/60">
-            Preview page. The full case study (every section from the Figma file) is built in Phase 4.
+            The full case study for this project is on its way.
           </p>
         </div>
       </section>
@@ -93,19 +108,25 @@ async function ProjectContent({ params }: { params: PageProps<"/work/[slug]">["p
         </section>
       )}
 
-      <Link href={`/work/${next.slug}`} transitionTypes={[SLIDE_IN]} className="group block border-t border-white/15">
-        <span className="mx-auto flex max-w-[1440px] items-end justify-between px-6 py-16 md:px-16">
-          <span>
-            <span className="block text-sm text-white/50">Next project</span>
-            <span className="mt-2 block font-instrument text-5xl italic transition-colors duration-300 group-hover:text-orange md:text-7xl">
-              {next.name}
-            </span>
-          </span>
-          <span className="font-instrument text-5xl italic text-orange transition-transform duration-300 ease-out group-hover:translate-x-2">
-            →
+      <NextProject name={next.name} slug={next.slug} />
+    </>
+  );
+}
+
+function NextProject({ name, slug }: { name: string; slug: string }) {
+  return (
+    <Link href={`/work/${slug}`} transitionTypes={[SLIDE_IN]} className="group block border-t border-white/15">
+      <span className="mx-auto flex max-w-[1440px] items-end justify-between px-6 py-16 md:px-16 md:py-24">
+        <span>
+          <span className="block text-xs uppercase tracking-[0.25em] text-white/50 md:text-sm">Next project</span>
+          <span className="mt-3 block font-instrument text-5xl italic transition-colors duration-300 group-hover:text-orange md:text-8xl">
+            {name}
           </span>
         </span>
-      </Link>
-    </>
+        <span className="font-instrument text-5xl italic text-orange transition-transform duration-300 ease-out group-hover:translate-x-2 md:text-8xl">
+          →
+        </span>
+      </span>
+    </Link>
   );
 }
