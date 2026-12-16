@@ -13,21 +13,44 @@ import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode
 
 type Variant = "rise" | "image" | "fade" | "drop";
 
-// One observer for the whole page instead of one per element.
-let observer: IntersectionObserver | null = null;
-function observe(el: Element) {
-  observer ??= new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        (entry.target as HTMLElement).dataset.shown = "";
-        observer?.unobserve(entry.target);
-      }
-    },
-    { rootMargin: "0px 0px -12% 0px" },
-  );
-  observer.observe(el);
-  return () => observer?.unobserve(el);
+// When an element shows: once its top passes this line (88% down the screen), or once it has been
+// scrolled past. Elements are measured directly rather than with an IntersectionObserver: while hidden,
+// an "image" reveal is clipped to nothing, and Chrome then treats it as a point at its top edge, so one
+// that is already partly above the screen (after a reload, a jump or a fast fling) was never reported
+// and stayed hidden, along with any video inside it.
+const LINE = 0.88;
+const pending = new Set<HTMLElement>();
+let frame = 0;
+
+function check() {
+  frame = 0;
+  const line = window.innerHeight * LINE;
+  // Read every position first, then reveal, so showing one element doesn't force a re-layout per element.
+  const due = [...pending].filter((el) => el.getBoundingClientRect().top < line);
+  for (const el of due) {
+    el.dataset.shown = "";
+    pending.delete(el);
+  }
+  if (!pending.size) {
+    window.removeEventListener("scroll", schedule);
+    window.removeEventListener("resize", schedule);
+  }
+}
+
+function schedule() {
+  frame ||= requestAnimationFrame(check);
+}
+
+function observe(el: HTMLElement) {
+  if (!pending.size) {
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+  }
+  pending.add(el);
+  schedule();
+  return () => {
+    pending.delete(el);
+  };
 }
 
 export function Reveal({
