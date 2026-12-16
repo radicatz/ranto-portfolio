@@ -2,9 +2,12 @@ import Image, { type StaticImageData } from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import halftone from "@/assets/images/textures/halftone.png";
 import { Reveal } from "@/components/motion/Reveal";
-import type { CaseStudy, Decor, Heading, Picture, Profile, Section, Theme } from "@/content/case-studies/types";
+import type { CaseStudy, Decor, Heading, Picture, Profile, Section, Theme, Tile } from "@/content/case-studies/types";
+import { Accounts } from "./Accounts";
 import { AutoplayVideo } from "./AutoplayVideo";
 import { Carousel } from "./Carousel";
+import { Gallery } from "./Gallery";
+import { ScrollWindow } from "./ScrollWindow";
 import { Slideshow } from "./Slideshow";
 
 // Layouts for each section kind in content/case-studies/types.ts. Every picture and text block
@@ -15,6 +18,10 @@ const STAGGER = 120;
 const STORY_MS = 3200;
 /** How long each post stays up in a feed square that cycles. */
 const FEED_MS = 2800;
+/** Collaboration tiles: Figma holds each photo 1.6 s and dissolves for 1 s. */
+const PEOPLE_MS = 2600;
+/** Banners on a board that take turns. */
+const TILE_MS = 2400;
 
 export function CaseStudySections({ study }: { study: CaseStudy }) {
   // Only sections with a heading are numbered (01, 02, …).
@@ -322,6 +329,155 @@ function SectionView({ section, number }: { section: Section; number: number }) 
           </div>
         </Band>
       );
+    case "board":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <Decorations decor={section.decor} />
+          <SectionHeading heading={section.heading} number={number} />
+          {section.highlights && (
+            <div className="relative mt-14 md:mt-20">
+              <Marquee items={section.highlights} round />
+            </div>
+          )}
+          <div className="relative mx-auto mt-14 grid max-w-[1440px] grid-cols-1 items-end gap-x-6 gap-y-14 px-6 sm:grid-cols-2 md:mt-20 md:grid-cols-12 md:gap-x-8 md:px-16">
+            {section.tiles.map((tile, i) => (
+              <figure key={i} className="min-w-0 md:col-span-(--span)" style={{ "--span": tile.span } as CSSProperties}>
+                <TileView tile={tile} index={i} />
+                {tile.label && (
+                  <Reveal as="figcaption" delay={STAGGER} className="mt-4 text-xs uppercase tracking-[0.2em] text-(--accent) md:text-sm">
+                    {tile.label}
+                  </Reveal>
+                )}
+              </figure>
+            ))}
+          </div>
+        </Band>
+      );
+    case "accounts":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <SectionHeading heading={section.heading} number={number} />
+          <Reveal variant="fade" delay={STAGGER}>
+            <Accounts accounts={section.accounts} />
+          </Reveal>
+        </Band>
+      );
+    case "gallery":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <SectionHeading heading={section.heading} number={number} />
+          <Reveal variant="fade" delay={STAGGER}>
+            <Gallery albums={section.albums} />
+          </Reveal>
+        </Band>
+      );
+    case "reels":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <SectionHeading heading={section.heading} number={number} />
+          <ul className="relative mx-auto mt-16 grid max-w-[1180px] grid-cols-1 gap-12 px-6 sm:grid-cols-3 sm:gap-6 md:mt-24 md:gap-10 md:px-16">
+            {section.reels.map((r, i) => (
+              <li key={r.url} className="mx-auto w-full max-w-[360px]">
+                <Reveal variant="image" delay={i * STAGGER} className="shadow-[0_24px_48px_-20px_rgba(0,0,0,0.45)]">
+                  {/* Figma: each cover links to the video; on hover a dark overlay (Overlay → State=Hover,
+                      #1c1c1c at 80%, Smart Animate) says "Click to Visit and Play the Video". */}
+                  <a
+                    href={r.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative block aspect-[9/16] overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
+                  >
+                    <Image
+                      src={r.cover.src}
+                      alt={r.cover.alt}
+                      fill
+                      sizes="(min-width: 640px) 30vw, 90vw"
+                      placeholder="blur"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    {/* A play badge, so the link reads as a video on touch screens too. */}
+                    <span aria-hidden className="absolute right-3 bottom-3 grid size-10 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm">
+                      <svg viewBox="0 0 24 24" className="ml-0.5 size-5" fill="currentColor">
+                        <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z" />
+                      </svg>
+                    </span>
+                    <span
+                      aria-hidden
+                      className="absolute inset-0 grid place-items-center bg-ink/80 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-visible:opacity-100"
+                    >
+                      <span className="flex translate-y-3 items-center gap-2 px-6 text-center text-sm font-medium text-white transition-transform duration-500 ease-out group-hover:translate-y-0 md:text-base">
+                        <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l4.3.9a2 2 0 0 1 1.6 2.2l-.6 4.4a3 3 0 0 1-3 2.5h-3.4a3 3 0 0 1-2.4-1.2L5.6 15a1.5 1.5 0 0 1 2.2-2L9 14" />
+                        </svg>
+                        Click to visit and play the video
+                      </span>
+                    </span>
+                    <span className="sr-only">
+                      Watch “{r.title}” on {r.source} (opens in a new tab)
+                    </span>
+                  </a>
+                </Reveal>
+                <Reveal delay={i * STAGGER + 80} className="mt-5">
+                  <p className="text-lg font-medium leading-snug">{r.title}</p>
+                  <p aria-hidden className="mt-1 text-sm text-(--accent)">
+                    Watch on {r.source} ↗
+                  </p>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </Band>
+      );
+    case "people":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <SectionHeading heading={section.heading} number={number} />
+          <ul className="relative mx-auto mt-16 grid max-w-[1440px] grid-cols-2 gap-3 px-6 md:mt-24 md:grid-cols-4 md:gap-6 md:px-16">
+            {section.people.map((p, i) => (
+              <li key={p.name}>
+                {/* Figma: each tile dissolves through its photos, the tiles starting one after another. */}
+                <Reveal as="figure" variant="image" delay={(i % 4) * STAGGER} className="relative">
+                  <Slideshow frames={p.photos} interval={PEOPLE_MS} offset={i * 500} sizes="(min-width: 768px) 25vw, 50vw" className="aspect-[3/4]" />
+                  <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-linear-to-t from-black/65 to-transparent px-3 pt-12 pb-3 text-sm font-medium text-white md:px-4 md:pb-4 md:text-base">
+                    {p.name}
+                  </figcaption>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </Band>
+      );
+    case "devices":
+      return (
+        <Band theme={section.theme} className="py-24 md:py-36">
+          <SectionHeading heading={section.heading} number={number} />
+          <div className="relative mx-auto mt-12 grid max-w-[1440px] grid-cols-1 gap-16 px-6 sm:grid-cols-2 sm:gap-8 md:mt-16 md:px-16">
+            {section.screens.map((s, i) => (
+              <Reveal key={s.label} variant="rise" delay={i * STAGGER}>
+                {/* Figma: the hovered device grows a little (Smart Animate) and a click opens the prototype. */}
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-(--accent)"
+                >
+                  <span className="block text-xs uppercase tracking-[0.2em] text-(--accent) md:text-sm">{s.label}</span>
+                  <Image
+                    src={s.picture.src}
+                    alt={s.picture.alt}
+                    sizes="(min-width: 640px) 50vw, 100vw"
+                    className="mt-2 h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                  <span className="inline-flex items-center gap-2 border-b border-current/40 pb-1 transition-colors group-hover:border-current">
+                    View the {s.label.toLowerCase()} prototype <span aria-hidden>↗</span>
+                    <span className="sr-only">(opens Figma in a new tab)</span>
+                  </span>
+                </a>
+              </Reveal>
+            ))}
+          </div>
+        </Band>
+      );
     case "statement":
       return (
         <Band theme={section.theme} className="py-28 md:py-44">
@@ -465,7 +621,7 @@ function Band({
         />
       )}
       {backdrop}
-      <div className="relative" style={{ "--accent": theme.accent } as CSSProperties}>
+      <div className="relative" style={{ "--accent": theme.accent, "--bg": theme.bg } as CSSProperties}>
         {children}
       </div>
     </section>
@@ -540,6 +696,40 @@ function Print({ picture, delay, sizes }: { picture: Picture; delay: number; siz
       <Image src={picture.src} alt={picture.alt} sizes={sizes} placeholder="blur" className="block h-auto w-full" />
     </Reveal>
   );
+}
+
+/** One piece on a board: a picture, pictures taking turns (Figma: After delay → next variant), or a page to scroll. */
+function TileView({ tile, index }: { tile: Tile; index: number }) {
+  const sizes = `(min-width: 768px) ${Math.round((tile.span / 12) * 100)}vw, (min-width: 640px) 50vw, 100vw`;
+  const shadow = "shadow-[0_18px_40px_-12px_rgba(0,0,0,0.3)]";
+  const delay = (index % 3) * STAGGER;
+
+  if ("frames" in tile) {
+    const { width, height } = tile.frames[0].src;
+    return (
+      <Reveal variant="image" delay={delay} className={tile.cutout ? "" : shadow}>
+        <div style={{ aspectRatio: `${width} / ${height}` }}>
+          <Slideshow frames={tile.frames} interval={TILE_MS} offset={index * 600} sizes={sizes} className="size-full" />
+        </div>
+      </Reveal>
+    );
+  }
+  if ("page" in tile) {
+    return (
+      <Reveal variant="image" delay={delay} className={shadow}>
+        <ScrollWindow picture={tile.page} ratio={tile.window} sizes={sizes} />
+      </Reveal>
+    );
+  }
+  if (tile.cutout) {
+    // Transparent mockups keep their own shape; tall ones are capped so they never outgrow the screen.
+    return (
+      <Reveal variant="drop" delay={delay}>
+        <Image src={tile.picture.src} alt={tile.picture.alt} sizes={sizes} className="mx-auto h-auto max-h-[80svh] w-auto max-w-full" />
+      </Reveal>
+    );
+  }
+  return <Shot picture={tile.picture} delay={delay} sizes={sizes} shadow />;
 }
 
 // Where each print lands in a pile, in % of the pile's box (4:5), with its tilt in degrees.
@@ -623,13 +813,19 @@ function Phone({ frame, profile, stories }: { frame: Picture; profile: Profile; 
   );
 }
 
-/** Every story sliding past (Figma: SMF "Stories" carousel). Pauses under the mouse; with reduced motion it stands still and scrolls by hand. */
-function Marquee({ items }: { items: Picture[] }) {
+/**
+ * Pictures sliding past in a loop (Figma: SMF "Stories" carousel). `round` shows them as Instagram
+ * highlight covers. Pauses under the mouse; with reduced motion it stands still and scrolls by hand.
+ */
+function Marquee({ items, round = false }: { items: Picture[]; round?: boolean }) {
   const strip = (copy: boolean) => (
-    <ul aria-hidden={copy || undefined} className="flex shrink-0 gap-4 pr-4 md:gap-6 md:pr-6">
+    <ul aria-hidden={copy || undefined} className={`flex shrink-0 ${round ? "gap-4 pr-4 md:gap-8 md:pr-8" : "gap-4 pr-4 md:gap-6 md:pr-6"}`}>
       {items.map((p, i) => (
-        <li key={i} className="w-36 shrink-0 overflow-hidden rounded-xl sm:w-44 md:w-52">
-          <Image src={p.src} alt={copy ? "" : p.alt} sizes="208px" placeholder="blur" draggable={false} className="h-auto w-full select-none" />
+        <li
+          key={i}
+          className={`shrink-0 overflow-hidden ${round ? "w-24 rounded-full ring-2 ring-(--accent) ring-offset-4 ring-offset-(--bg) md:w-32" : "w-36 rounded-xl sm:w-44 md:w-52"}`}
+        >
+          <Image src={p.src} alt={copy ? "" : p.alt} sizes={round ? "128px" : "208px"} placeholder="blur" draggable={false} className="h-auto w-full select-none" />
         </li>
       ))}
     </ul>
@@ -637,9 +833,9 @@ function Marquee({ items }: { items: Picture[] }) {
   return (
     <Reveal
       variant="fade"
-      className="group overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto"
+      className="group overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto"
     >
-      <div className="flex w-max group-hover:[animation-play-state:paused] motion-safe:animate-marquee" style={{ animationDuration: `${items.length * 5}s` }}>
+      <div className="flex w-max group-hover:[animation-play-state:paused] motion-safe:animate-marquee" style={{ animationDuration: `${items.length * (round ? 3 : 5)}s` }}>
         {strip(false)}
         {strip(true)}
       </div>

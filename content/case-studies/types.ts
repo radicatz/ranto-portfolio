@@ -46,6 +46,24 @@ export type Brand = { logo: Picture; name: string; text: string };
 /** An Instagram profile shown on a phone: the story header's name and picture. */
 export type Profile = { handle: string; avatar: Picture };
 
+/**
+ * One piece on a board, with an optional label under it. It shows one picture, several taking turns,
+ * or a long page (e.g. a store front) in a window of the given width/height ratio that scrolls.
+ */
+export type Tile = {
+  label?: string;
+  /** Twelfths of the row it takes on wide screens. */
+  span: number;
+  /** A transparent mockup: shown whole, with no shadow box around it. */
+  cutout?: boolean;
+} & ({ picture: Picture } | { frames: Picture[] } | { page: Picture; window: number });
+
+/** A social account: its handle and link, a phone mockup of the profile, and the whole profile page to scroll. */
+export type Account = { network: string; handle: string; url: string; mockup: Picture; page: Picture };
+
+/** A video's cover, linking to where the video plays. */
+export type Reel = { cover: Picture; title: string; url: string; source: string };
+
 export type Section =
   /** Parent logo beside the brands it holds, with an optional pattern strip scrolling down the side. */
   | { kind: "brands"; heading: Heading; theme: Theme; parent: Picture; brands: Brand[]; ribbon?: StaticImageData }
@@ -87,7 +105,19 @@ export type Section =
   /** Grid of looping clips. */
   | { kind: "clips"; heading: Heading; theme: Theme; clips: Clip[]; decor?: Decor[] }
   /** A line from the campaign set large over a full-bleed picture. */
-  | { kind: "quote"; quote: string; cite: string; picture: Picture };
+  | { kind: "quote"; quote: string; cite: string; picture: Picture }
+  /** Pieces laid out on a 12-column grid, with an optional strip of Instagram highlight covers above. */
+  | { kind: "board"; heading: Heading; theme: Theme; tiles: Tile[]; highlights?: Picture[]; decor?: Decor[] }
+  /** Social accounts to switch between: a phone mockup and the whole profile page, scrollable. */
+  | { kind: "accounts"; heading: Heading; theme: Theme; accounts: Account[] }
+  /** Photo albums in tabs: one large photo and a row of thumbnails to pick from. */
+  | { kind: "gallery"; heading: Heading; theme: Theme; albums: { label: string; photos: Picture[] }[] }
+  /** Video covers that open the video where it is posted. */
+  | { kind: "reels"; heading: Heading; theme: Theme; reels: Reel[] }
+  /** Collaborations: a tile per guest, cross-fading through their photos, with their name. */
+  | { kind: "people"; heading: Heading; theme: Theme; people: { name: string; photos: Picture[] }[] }
+  /** Device mockups side by side, each opening the live prototype. */
+  | { kind: "devices"; heading: Heading; theme: Theme; screens: { label: string; picture: Picture; url: string }[] };
 
 export type CaseStudy = {
   /** Full-screen picture at the top of the page. `position` is a CSS object-position for narrow screens' crop. */

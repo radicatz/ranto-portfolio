@@ -137,7 +137,8 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
   - [x] Vienna → `assets/images/work/vienna/` (36 files, ~6.5 MB), clips → `public/videos/vienna/`
   - [ ] Two Vienna motion GIFs (43 MB and 34 MB) are over the export tool's 32 MB limit and show a still frame for now: need the source files, or `FIGMA_ACCESS_TOKEN` set so they can be fetched
   - [x] SMF → `assets/images/work/smf/` (61 files, ~2.9 MB): 24 DS Modest feed posts, 13 stories, 6 Empower Her posts, prints, cut-outs, logos, batik tile and doodles (SVG)
-  - [ ] Enine, Medan Central Market, Chateau, Bayern Munchen
+  - [x] Enine → `assets/images/work/enine/` (90 files, ~9.6 MB): identity posters, 16 story highlights, the three social accounts (mockups and full-page captures), collaterals, 17 photos, reel covers, 7 collaboration sets, website mockups and the logo (SVG)
+  - [ ] Medan Central Market, Chateau, Bayern Munchen
 - [x] Export the six circle hover photos (`279:3600`) to `assets/images/hover/`
 - [ ] Export the Streamline Home / Back to Top icons (simple stand-ins in `components/FloatingNav.tsx` for now)
 - [ ] Compress Motion and Videography clips to MP4 (target under ~10 MB each). Put longer videos on YouTube or Vimeo (free) and embed them.
@@ -157,12 +158,15 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
   - [x] Image gallery (`staggered` two-column collage)
   - [x] Quote over a full-bleed picture, intro with facts, "Thank you for watching" outro
   - [x] Added for SMF: `brands` (parent logo + brands, with the scrolling batik strip), `stories` (stories that play on a phone or on cards, with progress bars and tap to skip), `feed` (grid squares that cross-fade through posts), `posts` (square posts that open to 4:5 on hover), `polaroids` (pile of prints), `identity` (style notes and colour palette), `statement` (one large sentence)
+  - [x] Added for Enine: `board` (tiles of any width: picture, cycling frames, scrollable page, or cut-out, with a row of round highlights), `accounts` (social account tabs with a phone mockup and a scrollable page), `gallery` (album tabs, large viewer, thumbnails), `reels` (video covers that open the video), `people` (cycling photo sets with names), `devices` (website mockups that open the Figma prototype)
+  - [x] Pictures the Figma file links (social accounts, reels, website prototypes) open their link in a new tab
 - [x] Scroll reveal animations on every picture and text block (`components/motion/Reveal.tsx`); off for reduced motion
+  - [x] Fixed: a block that was already above the screen (after a reload, a jump or a fast scroll) never appeared, and the videos inside it never started. Chrome's IntersectionObserver ignores elements hidden by their own clip-path, so reveals now measure their position directly.
 - [x] Section copy written for each case study section (drafts to check)
 - [x] **One case study as the template: Vienna** (`content/case-studies/vienna.ts`). **Review before continuing.**
 - [ ] Remaining case studies, in this order:
   - [x] SMF (`content/case-studies/smf.ts`)
-  - [ ] Enine
+  - [x] Enine (`content/case-studies/enine.ts`)
   - [ ] Medan Central Market
   - [ ] Chateau
   - [ ] Bayern Munchen
@@ -214,7 +218,7 @@ d:\Ranto\Portfolio
 └── PLAN.md
 ```
 
-Current state: Direction A is the home page (`app/page.tsx`). `app/work/[slug]/page.tsx` renders the full case study when one exists in `content/case-studies/` (SMF and Vienna so far) and the cover and basics otherwise.
+Current state: Direction A is the home page (`app/page.tsx`). `app/work/[slug]/page.tsx` renders the full case study when one exists in `content/case-studies/` (SMF, Enine and Vienna so far) and the cover and basics otherwise.
 
 Each case study is a list of section blocks in `content/case-studies/<slug>.ts`, registered in `content/case-studies/index.ts`, so adding a project means adding one content file and its images. No new page code is needed.
 
@@ -231,6 +235,7 @@ Each case study is a list of section blocks in `content/case-studies/<slug>.ts`,
 - [x] Qurious Media: confidential, no case study (Phase 1)
 - [ ] Review the Vienna case study and its copy; it's the template for the other five (Phase 4)
 - [ ] Review the SMF case study and its copy (Phase 4)
+- [ ] Review the Enine case study and its copy, including the reel titles and the "2,000+ followers in two months" result taken from the CV (Phase 4)
 - [ ] Add ranto-design.vercel.app in Vercel (Phase 0)
 - [ ] Source files for the two large Vienna motion GIFs, or a Figma token (Phase 3)
 - [x] Pick a design direction (Phase 2)

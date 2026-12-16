@@ -138,6 +138,14 @@ html {
   }
 }
 
+/* A photo picked in components/case-study/Gallery.tsx fades in over the one before it. */
+@keyframes gallery-in {
+  from {
+    opacity: 0;
+    scale: 1.03;
+  }
+}
+
 /* ---------- Case study details ---------- */
 
 /* Posts cropped square that open to their full 4:5 on hover (Figma: Content=0X, State=Default → Hover,
