@@ -50,6 +50,8 @@ export type Decor = {
   color?: string;
   /** Turn very slowly instead of drifting. */
   spin?: boolean;
+  /** On phones, centre it on the clip slideshow's top-right corner, behind the clip (`clips` only). */
+  phoneBehindClip?: boolean;
 };
 
 /** A brand with its logo and one line about it. */

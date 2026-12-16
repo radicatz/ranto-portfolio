@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { Clip } from "@/content/case-studies/types";
 import { Reveal } from "@/components/motion/Reveal";
 import { PlayToggle } from "./PlayToggle";
@@ -24,7 +24,16 @@ const subscribeMotion = (onChange: () => void) => {
   return () => query.removeEventListener("change", onChange);
 };
 
-export function ClipShow({ clips, label }: { clips: Clip[]; label: string }) {
+export function ClipShow({
+  clips,
+  label,
+  behind,
+}: {
+  clips: Clip[];
+  label: string;
+  /** Decoration drawn behind the stage, placed against its box (the Vienna sun on phones). */
+  behind?: ReactNode;
+}) {
   const count = clips.length;
   const root = useRef<HTMLDivElement>(null);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
@@ -121,41 +130,45 @@ export function ClipShow({ clips, label }: { clips: Clip[]; label: string }) {
       aria-label={label}
       className="relative mx-auto mt-16 grid max-w-[1208px] items-center gap-10 px-6 md:mt-24 md:grid-cols-12 md:gap-8 md:px-16"
     >
-      <Reveal variant="image" className="relative aspect-square overflow-hidden md:col-span-7">
-        {clips.map((clip, k) => {
-          const on = k === index;
-          const near = on || k === mod(index + 1, count);
-          return (
-            <div
-              key={k}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${k + 1} of ${count}`}
-              aria-hidden={!on || undefined}
-              className={`absolute inset-0 transition-opacity duration-700 ease-out ${on ? "z-1 opacity-100" : "opacity-0"}`}
-            >
-              {clip.src ? (
-                <video
-                  ref={(el) => {
-                    videos.current[k] = el;
-                  }}
-                  src={clip.src}
-                  poster={clip.poster.src}
-                  aria-label={clip.alt}
-                  muted
-                  playsInline
-                  preload={seen && near ? "auto" : "none"}
-                  onEnded={() => ended(k)}
-                  className="size-full object-cover"
-                />
-              ) : (
-                <Image src={clip.poster} alt={clip.alt} fill sizes="(min-width: 768px) 55vw, 100vw" placeholder="blur" className="object-cover" />
-              )}
-            </div>
-          );
-        })}
-        <PlayToggle paused={paused} onToggle={() => setChoice(!paused)} label="motion clips" className="absolute right-4 bottom-4 z-10" />
-      </Reveal>
+      {/* No z-index here, so a decoration at -z-10 goes behind the clip but stays above the band. */}
+      <div className="relative md:col-span-7">
+        {behind}
+        <Reveal variant="image" className="relative aspect-square overflow-hidden">
+          {clips.map((clip, k) => {
+            const on = k === index;
+            const near = on || k === mod(index + 1, count);
+            return (
+              <div
+                key={k}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${k + 1} of ${count}`}
+                aria-hidden={!on || undefined}
+                className={`absolute inset-0 transition-opacity duration-700 ease-out ${on ? "z-1 opacity-100" : "opacity-0"}`}
+              >
+                {clip.src ? (
+                  <video
+                    ref={(el) => {
+                      videos.current[k] = el;
+                    }}
+                    src={clip.src}
+                    poster={clip.poster.src}
+                    aria-label={clip.alt}
+                    muted
+                    playsInline
+                    preload={seen && near ? "auto" : "none"}
+                    onEnded={() => ended(k)}
+                    className="size-full object-cover"
+                  />
+                ) : (
+                  <Image src={clip.poster} alt={clip.alt} fill sizes="(min-width: 768px) 55vw, 100vw" placeholder="blur" className="object-cover" />
+                )}
+              </div>
+            );
+          })}
+          <PlayToggle paused={paused} onToggle={() => setChoice(!paused)} label="motion clips" className="absolute right-4 bottom-4 z-10" />
+        </Reveal>
+      </div>
       <Reveal variant="fade" delay={120} className="md:col-span-4 md:col-start-9">
         <ol className="border-t border-current/20">
           {clips.map((clip, k) => {

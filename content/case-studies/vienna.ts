@@ -166,8 +166,8 @@ export const vienna: CaseStudy = {
         body: "Short loops for social media: a brand film that travels through forest, mist and water before the logo grows into place, the sun pattern spinning up around the emblem, and quiet cinemagraphs like steam rising from a morning coffee.",
       },
       // Figma centres it on the frame's top-left corner; here that corner holds the heading, so it sits
-      // on the bottom-left one instead.
-      decor: [{ src: sun, color: LEMON, corner: "bottom-left", offset: [0, 0], rotate: 31, spin: true }],
+      // on the bottom-left one instead. On phones that crowds the clip list, so it goes behind the clip.
+      decor: [{ src: sun, color: LEMON, corner: "bottom-left", offset: [0, 0], rotate: 31, spin: true, phoneBehindClip: true }],
       // Shown one at a time as a slideshow, so each clip gets its own moment.
       clips: [
         {

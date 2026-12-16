@@ -187,7 +187,11 @@ function SectionView({ section, number }: { section: Section; number: number }) 
         <Band theme={section.theme} className="py-24 md:py-36">
           <Decorations decor={section.decor} />
           <SectionHeading heading={section.heading} number={number} />
-          <ClipShow clips={section.clips} label={section.heading.title} />
+          <ClipShow
+            clips={section.clips}
+            label={section.heading.title}
+            behind={section.decor?.filter((d) => d.phoneBehindClip).map((d, i) => <PlacedDecor key={i} d={d} onClip />)}
+          />
         </Band>
       );
     case "quote":
@@ -1049,16 +1053,22 @@ function Decorations({ decor }: { decor?: Decor[] }) {
  * A whole decoration placed by its centre, as in the Figma frame, with the section cutting off what
  * falls outside. A one-colour SVG can be repainted (`color`) by using it as a mask.
  */
-function PlacedDecor({ d }: { d: Decor }) {
+function PlacedDecor({ d, onClip = false }: { d: Decor; onClip?: boolean }) {
   const [vertical, horizontal] = d.corner.split("-") as ["top" | "bottom", "left" | "right"];
   const [ox, oy] = d.offset ?? [0, 0];
   // Anchor the box at the corner, then move its centre onto the corner and `offset` widths inwards.
-  const anchor: CSSProperties = d.at
-    ? { left: d.at.x, top: d.at.y }
-    : { [vertical]: 0, [horizontal]: 0 };
-  const shift = d.at
-    ? "-50% -50%"
-    : `${(horizontal === "right" ? 1 : -1) * (50 - ox * 100)}% ${(vertical === "bottom" ? 1 : -1) * (50 - oy * 100)}%`;
+  // `onClip`: the phone placement, centred on the top-right corner of the clip it is drawn beside.
+  const anchor: CSSProperties = onClip
+    ? { top: 0, right: 0 }
+    : d.at
+      ? { left: d.at.x, top: d.at.y }
+      : { [vertical]: 0, [horizontal]: 0 };
+  const shift = onClip
+    ? "50% -50%"
+    : d.at
+      ? "-50% -50%"
+      : `${(horizontal === "right" ? 1 : -1) * (50 - ox * 100)}% ${(vertical === "bottom" ? 1 : -1) * (50 - oy * 100)}%`;
+  const shown = onClip ? "md:hidden" : d.phoneBehindClip ? "max-md:hidden" : "";
   const art = d.color ? (
     <div
       className="aspect-square w-full"
@@ -1079,7 +1089,7 @@ function PlacedDecor({ d }: { d: Decor }) {
       delay={300}
       aria-hidden
       // Behind the content, as in Figma, so it never covers text or pictures.
-      className="pointer-events-none absolute -z-10 w-[45vw] md:w-[29.7vw]"
+      className={`pointer-events-none absolute -z-10 w-[45vw] md:w-[29.7vw] ${shown}`}
       style={{ ...anchor, maxWidth: d.size ?? 428 }}
     >
       <div style={{ translate: shift, rotate: `${d.rotate ?? 0}deg` }}>
