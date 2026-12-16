@@ -100,10 +100,10 @@ The source for every case study: the main components (Bayern Munchen `80:18`, Vi
 - [x] Initialize Git and make the first commit
 - [x] GitHub and Vercel accounts (done by Ranto)
 - [x] Create the GitHub repository and push ([radicatz/ranto-portfolio](https://github.com/radicatz/ranto-portfolio))
-- [ ] Import the GitHub repo in Vercel
-- [ ] Confirm the `*.vercel.app` project name
+- [x] Import the GitHub repo in Vercel
+- [x] Live at **https://portfolio-omega-sepia-52.vercel.app** (can be renamed later in Vercel → Settings → Domains, still free)
 
-**Done when:** a placeholder page is live, and pushing a change updates it automatically.
+**Done when:** a placeholder page is live, and pushing a change updates it automatically. ✅
 
 ### Phase 1 — Content and fixes
 - [ ] Extract all text from Figma into content files
@@ -215,7 +215,7 @@ Each case study is a list of section blocks in `content/projects/`, so adding a 
 - [x] Sign in once to GitHub and Vercel (Phase 0)
 - [x] GitHub repository URL for this site (Phase 0)
 - [x] LinkedIn profile URL (Phase 1)
-- [ ] Import the repo in Vercel and pick the `*.vercel.app` name (Phase 0)
+- [x] Import the repo in Vercel (Phase 0)
 - [ ] New Home intro text, or approval of the draft in `lib/site.ts` (Phase 1)
 - [ ] Which projects to keep, and their order (Phase 1)
 - [ ] Qurious Media images and text, if it gets a case study (Phase 1)
